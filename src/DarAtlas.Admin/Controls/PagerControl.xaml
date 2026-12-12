@@ -1,0 +1,21 @@
+<UserControl x:Class="DarAtlas.Admin.Controls.PagerControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Border BorderBrush="{StaticResource InkBrush}" BorderThickness="0,1,0,0" Padding="0,10,0,0">
+        <DockPanel LastChildFill="False">
+            <TextBlock x:Name="Summary" DockPanel.Dock="Left" VerticalAlignment="Center" Foreground="{StaticResource MutedBrush}"/>
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <TextBlock Text="Lignes par page" VerticalAlignment="Center" Foreground="{StaticResource MutedBrush}" Margin="0,0,8,0"/>
+                <ComboBox x:Name="SizeBox" Width="64" Margin="0,0,18,0" SelectionChanged="SizeBox_SelectionChanged">
+                    <ComboBoxItem Content="10"/>
+                    <ComboBoxItem Content="20" IsSelected="True"/>
+                    <ComboBoxItem Content="50"/>
+                    <ComboBoxItem Content="100"/>
+                </ComboBox>
+                <Button x:Name="PrevButton" Content="← Précédente" Click="Prev_Click"/>
+                <TextBlock x:Name="PageText" VerticalAlignment="Center" Margin="6,0,14,0" MinWidth="60" TextAlignment="Center"/>
+                <Button x:Name="NextButton" Content="Suivante →" Click="Next_Click" Margin="0"/>
+            </StackPanel>
+        </DockPanel>
+    </Border>
+</UserControl>

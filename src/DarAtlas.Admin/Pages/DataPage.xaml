@@ -1,0 +1,66 @@
+<UserControl x:Class="DarAtlas.Admin.Pages.DataPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="40,30,40,30" MaxWidth="980" HorizontalAlignment="Left">
+            <TextBlock Text="SUIVI" Style="{StaticResource Eyebrow}"/>
+            <TextBlock Text="Import et export" Style="{StaticResource PageTitle}"/>
+            <TextBlock Style="{StaticResource Muted}" Margin="0,4,0,24"
+                       Text="Excel (.xlsx) pour travailler les chiffres, CSV (séparateur point-virgule, UTF-8) pour échanger avec un autre logiciel."/>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="48"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- export -->
+                <Border BorderBrush="{StaticResource InkBrush}" BorderThickness="0,1,0,0" Padding="0,16,0,0">
+                    <StackPanel>
+                        <TextBlock Text="Exporter" Style="{StaticResource SectionTitle}"/>
+                        <TextBlock Text="Données" Style="{StaticResource FieldLabel}"/>
+                        <ComboBox x:Name="ExportSetBox"/>
+                        <TextBlock Text="Format" Style="{StaticResource FieldLabel}"/>
+                        <StackPanel Orientation="Horizontal">
+                            <RadioButton x:Name="ExcelRadio" Content="Excel" IsChecked="True" Margin="0,0,20,0" GroupName="ExportFormat"/>
+                            <RadioButton Content="CSV" GroupName="ExportFormat"/>
+                        </StackPanel>
+                        <Button Content="Exporter…" Style="{StaticResource PrimaryButton}" HorizontalAlignment="Left" Margin="0,20,0,0" Click="Export_Click"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- import -->
+                <Border Grid.Column="2" BorderBrush="{StaticResource InkBrush}" BorderThickness="0,1,0,0" Padding="0,16,0,0">
+                    <StackPanel>
+                        <TextBlock Text="Importer" Style="{StaticResource SectionTitle}"/>
+                        <TextBlock Text="Données" Style="{StaticResource FieldLabel}"/>
+                        <ComboBox x:Name="ImportSetBox"/>
+                        <TextBlock Style="{StaticResource Muted}" Margin="0,10,0,0"
+                                   Text="Les clients sont reconnus par leur email, les chambres par leur numéro : une ligne existante est mise à jour, une nouvelle est ajoutée."/>
+                        <StackPanel Orientation="Horizontal" Margin="0,20,0,0">
+                            <Button Content="Choisir un fichier…" Style="{StaticResource PrimaryButton}" Click="Import_Click"/>
+                            <Button Content="Télécharger le modèle" Style="{StaticResource LinkButton}" VerticalAlignment="Center" Margin="10,0,0,0" Click="Template_Click"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <TextBlock Text="Compte rendu" Style="{StaticResource SectionTitle}" Margin="0,36,0,8"/>
+            <Border BorderBrush="{StaticResource RuleBrush}" BorderThickness="0,1,0,0" Padding="0,10,0,0">
+                <TextBlock x:Name="ReportText" Style="{StaticResource Muted}" Text="Aucune opération pour le moment."/>
+            </Border>
+
+            <TextBlock Text="Emplacements" Style="{StaticResource SectionTitle}" Margin="0,36,0,8"/>
+            <Border BorderBrush="{StaticResource RuleBrush}" BorderThickness="0,1,0,0" Padding="0,10,0,0">
+                <StackPanel>
+                    <TextBlock x:Name="PathsText" Style="{StaticResource Muted}"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                        <Button Content="Ouvrir le dossier des données" Style="{StaticResource LinkButton}" Margin="0,0,18,0" Click="OpenData_Click"/>
+                        <Button Content="Ouvrir les journaux" Style="{StaticResource LinkButton}" Click="OpenLogs_Click"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

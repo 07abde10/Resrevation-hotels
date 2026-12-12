@@ -1,0 +1,123 @@
+<UserControl x:Class="DarAtlas.Admin.Pages.DashboardPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:DarAtlas.Admin.Controls">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="40,30,40,30">
+            <TextBlock x:Name="DateText" Style="{StaticResource Eyebrow}"/>
+            <TextBlock Text="Aujourd'hui au riad" Style="{StaticResource PageTitle}" Margin="0,4,0,22"/>
+
+            <!-- Figures of the day, separated by hairlines -->
+            <Border BorderBrush="{StaticResource InkBrush}" BorderThickness="0,1,0,1" Padding="0,16">
+                <UniformGrid Columns="5">
+                    <StackPanel Margin="0,0,20,0">
+                        <TextBlock Text="OCCUPATION CE SOIR" Style="{StaticResource FieldLabel}" Margin="0,0,0,4"/>
+                        <TextBlock x:Name="OccupancyText" Style="{StaticResource Figure}"/>
+                        <TextBlock x:Name="OccupancySub" Style="{StaticResource Muted}"/>
+                    </StackPanel>
+                    <Border BorderBrush="{StaticResource RuleBrush}" BorderThickness="1,0,0,0" Padding="20,0">
+                        <StackPanel>
+                            <TextBlock Text="ARRIVÉES" Style="{StaticResource FieldLabel}" Margin="0,0,0,4"/>
+                            <TextBlock x:Name="ArrivalsText" Style="{StaticResource Figure}"/>
+                            <TextBlock x:Name="ArrivalsSub" Style="{StaticResource Muted}"/>
+                        </StackPanel>
+                    </Border>
+                    <Border BorderBrush="{StaticResource RuleBrush}" BorderThickness="1,0,0,0" Padding="20,0">
+                        <StackPanel>
+                            <TextBlock Text="DÉPARTS" Style="{StaticResource FieldLabel}" Margin="0,0,0,4"/>
+                            <TextBlock x:Name="DeparturesText" Style="{StaticResource Figure}"/>
+                            <TextBlock x:Name="DeparturesSub" Style="{StaticResource Muted}"/>
+                        </StackPanel>
+                    </Border>
+                    <Border BorderBrush="{StaticResource RuleBrush}" BorderThickness="1,0,0,0" Padding="20,0">
+                        <StackPanel>
+                            <TextBlock Text="ENCAISSÉ CE MOIS" Style="{StaticResource FieldLabel}" Margin="0,0,0,4"/>
+                            <TextBlock x:Name="MonthText" Style="{StaticResource Figure}"/>
+                            <TextBlock x:Name="MonthSub" Style="{StaticResource Muted}"/>
+                        </StackPanel>
+                    </Border>
+                    <Border BorderBrush="{StaticResource RuleBrush}" BorderThickness="1,0,0,0" Padding="20,0">
+                        <StackPanel>
+                            <TextBlock Text="RESTE À ENCAISSER" Style="{StaticResource FieldLabel}" Margin="0,0,0,4"/>
+                            <TextBlock x:Name="DueText" Style="{StaticResource Figure}" Foreground="{StaticResource AccentBrush}"/>
+                            <TextBlock x:Name="DueSub" Style="{StaticResource Muted}"/>
+                        </StackPanel>
+                    </Border>
+                </UniformGrid>
+            </Border>
+
+            <!-- Arrivals / departures -->
+            <Grid Margin="0,30,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="40"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel>
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right" Content="Enregistrer l'arrivée" Style="{StaticResource PrimaryButton}" Margin="0" Click="CheckIn_Click"/>
+                        <TextBlock Text="Arrivées attendues" Style="{StaticResource SectionTitle}" VerticalAlignment="Center"/>
+                    </DockPanel>
+                    <DataGrid x:Name="ArrivalsGrid" Margin="0,10,0,0" MinHeight="120" MaxHeight="300" MouseDoubleClick="Grid_DoubleClick">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="CH." Binding="{Binding RoomNumber}" Width="50"/>
+                            <DataGridTextColumn Header="CLIENT" Binding="{Binding ClientName}" Width="*"/>
+                            <DataGridTextColumn Header="NUITS" Binding="{Binding Nights}" Width="55"/>
+                            <DataGridTextColumn Header="SOLDE" Binding="{Binding Balance, Converter={StaticResource Money}}" Width="100"/>
+                            <DataGridTemplateColumn Header="STATUT" Width="100">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Status, Converter={StaticResource EnumLabel}}" Foreground="{Binding Status, Converter={StaticResource StatusBrush}}" FontWeight="SemiBold"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <TextBlock x:Name="ArrivalsEmpty" Text="Personne n'est attendu aujourd'hui." Style="{StaticResource Muted}" Margin="10,8" Visibility="Collapsed"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2">
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right" Content="Enregistrer le départ" Style="{StaticResource PrimaryButton}" Margin="0" Click="CheckOut_Click"/>
+                        <TextBlock Text="Départs du jour" Style="{StaticResource SectionTitle}" VerticalAlignment="Center"/>
+                    </DockPanel>
+                    <DataGrid x:Name="DeparturesGrid" Margin="0,10,0,0" MinHeight="120" MaxHeight="300" MouseDoubleClick="Grid_DoubleClick">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="CH." Binding="{Binding RoomNumber}" Width="50"/>
+                            <DataGridTextColumn Header="CLIENT" Binding="{Binding ClientName}" Width="*"/>
+                            <DataGridTextColumn Header="SOLDE" Binding="{Binding Balance, Converter={StaticResource Money}}" Width="100"/>
+                            <DataGridTemplateColumn Header="STATUT" Width="100">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Status, Converter={StaticResource EnumLabel}}" Foreground="{Binding Status, Converter={StaticResource StatusBrush}}" FontWeight="SemiBold"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <TextBlock x:Name="DeparturesEmpty" Text="Aucun départ prévu aujourd'hui." Style="{StaticResource Muted}" Margin="10,8" Visibility="Collapsed"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- Charts -->
+            <Grid Margin="0,36,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="40"/>
+                    <ColumnDefinition Width="1.4*"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="Encaissements, six derniers mois" Style="{StaticResource SectionTitle}"/>
+                    <TextBlock Text="En milliers de dirhams, mois en cours en rouge." Style="{StaticResource Muted}" Margin="0,0,0,12"/>
+                    <c:BarChart x:Name="RevenueChart" Height="210"/>
+                </StackPanel>
+                <StackPanel Grid.Column="2">
+                    <TextBlock Text="Occupation des quatorze prochaines nuits" Style="{StaticResource SectionTitle}"/>
+                    <TextBlock Text="Chambres occupées ou réservées, en % des chambres vendables." Style="{StaticResource Muted}" Margin="0,0,0,12"/>
+                    <c:BarChart x:Name="OccupancyChart" Height="210"/>
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

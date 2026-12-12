@@ -1,0 +1,29 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Connexion";
+}
+<section class="wrap narrow page">
+    <p class="kicker">Espace client</p>
+    <h1>Connexion</h1>
+    <p class="lede">Pour réserver et retrouver vos séjours. Pas encore de compte ?
+        <a asp-action="Register" asp-route-returnUrl="@Model.ReturnUrl">Créez-le en une minute.</a></p>
+
+    <form method="post" asp-action="Login" class="form">
+        <div asp-validation-summary="ModelOnly" class="errors"></div>
+        <input type="hidden" asp-for="ReturnUrl" />
+        <label class="field">
+            <span>Email</span>
+            <input asp-for="Email" autocomplete="email" autofocus />
+            <span asp-validation-for="Email" class="err"></span>
+        </label>
+        <label class="field">
+            <span>Mot de passe</span>
+            <input asp-for="Password" autocomplete="current-password" />
+            <span asp-validation-for="Password" class="err"></span>
+        </label>
+        <label class="check"><input asp-for="Remember" /> Rester connecté sur cet appareil</label>
+        <button type="submit" class="btn btn--big">Se connecter</button>
+    </form>
+
+    <p class="muted small">Compte de démonstration : sara.bennani&#64;example.com / client123</p>
+</section>

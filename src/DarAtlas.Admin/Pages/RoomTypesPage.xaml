@@ -1,0 +1,55 @@
+<UserControl x:Class="DarAtlas.Admin.Pages.RoomTypesPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="40,30,40,20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <DockPanel>
+            <Button DockPanel.Dock="Right" Content="Nouveau type" Style="{StaticResource PrimaryButton}" Margin="0" VerticalAlignment="Bottom" Click="New_Click"/>
+            <StackPanel>
+                <TextBlock Text="LA MAISON" Style="{StaticResource Eyebrow}"/>
+                <TextBlock Text="Types de chambres, photos et tarifs" Style="{StaticResource PageTitle}"/>
+                <TextBlock Text="Ce qui est affiché sur le site : description, équipements, photos, prix de base et tarifs saisonniers." Style="{StaticResource Muted}" Margin="0,4,0,0"/>
+            </StackPanel>
+        </DockPanel>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,22,0,14" HorizontalAlignment="Right">
+            <Button Content="Modifier" Click="Edit_Click"/>
+            <Button Content="Supprimer" Style="{StaticResource DangerButton}" Margin="0" Click="Delete_Click"/>
+        </StackPanel>
+
+        <DataGrid x:Name="ResultsGrid" Grid.Row="2" RowHeight="78" MouseDoubleClick="Grid_DoubleClick">
+            <DataGrid.Columns>
+                <DataGridTemplateColumn Header="" Width="122" CanUserSort="False">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Border Background="{StaticResource PaperDeepBrush}" Width="100" Height="66">
+                                <Image Source="{Binding Cover, Converter={StaticResource ImagePath}}" Stretch="UniformToFill"/>
+                            </Border>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTemplateColumn Header="TYPE" Width="*" SortMemberPath="Name">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <StackPanel>
+                                <TextBlock Text="{Binding Name}" FontFamily="{StaticResource SerifFont}" FontSize="16"/>
+                                <TextBlock Text="{Binding ShortDescription}" Foreground="{StaticResource MutedBrush}" TextTrimming="CharacterEllipsis"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTextColumn Header="PERS." Binding="{Binding Capacity}" Width="60"/>
+                <DataGridTextColumn Header="M²" Binding="{Binding AreaM2}" Width="55"/>
+                <DataGridTextColumn Header="PRIX DE BASE" Binding="{Binding BasePrice, Converter={StaticResource Money}}" SortMemberPath="BasePrice" Width="120"/>
+                <DataGridTextColumn Header="CHAMBRES" Binding="{Binding Rooms}" Width="85"/>
+                <DataGridTextColumn Header="PHOTOS" Binding="{Binding Photos}" Width="70"/>
+                <DataGridTextColumn Header="TARIFS À VENIR" Binding="{Binding Rates}" Width="115"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</UserControl>

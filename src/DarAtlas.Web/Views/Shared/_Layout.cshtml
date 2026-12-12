@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@(ViewData["Title"] is string t ? $"{t} · {HotelInfo.Name}" : $"{HotelInfo.Name} · {HotelInfo.Tagline}")</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="masthead">
+        <div class="wrap masthead__row">
+            <a class="brand" href="/">
+                <span class="brand__name">Dar Atlas</span>
+                <span class="brand__place">Riad · Marrakech</span>
+            </a>
+            <nav class="nav">
+                <a href="/chambres">Chambres</a>
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <a href="/reservations">Mes séjours</a>
+                    <span class="nav__who">@User.Identity!.Name</span>
+                    <form method="post" asp-controller="Account" asp-action="Logout" class="inline">
+                        <button type="submit" class="linklike">Déconnexion</button>
+                    </form>
+                }
+                else
+                {
+                    <a href="/compte/connexion">Connexion</a>
+                    <a href="/compte/inscription" class="nav__strong">Créer un compte</a>
+                }
+            </nav>
+        </div>
+    </header>
+
+    @if (TempData["Flash"] is string flash)
+    {
+        <div class="wrap"><p class="flash">@flash</p></div>
+    }
+
+    <main>
+        @RenderBody()
+    </main>
+
+    <footer class="colophon">
+        <div class="wrap colophon__grid">
+            <div>
+                <p class="colophon__name">Dar Atlas</p>
+                <p>@HotelInfo.Address</p>
+            </div>
+            <div>
+                <p class="label">Horaires</p>
+                <p>Arrivée à partir de @HotelInfo.CheckInTime<br />Départ avant @HotelInfo.CheckOutTime<br />Réception ouverte jour et nuit</p>
+            </div>
+            <div>
+                <p class="label">Nous joindre</p>
+                <p>@HotelInfo.Phone<br /><a href="mailto:@HotelInfo.Email">@HotelInfo.Email</a></p>
+            </div>
+        </div>
+        <div class="wrap colophon__small">Projet universitaire · .NET 8, ASP.NET Core MVC, Entity Framework Core</div>
+    </footer>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

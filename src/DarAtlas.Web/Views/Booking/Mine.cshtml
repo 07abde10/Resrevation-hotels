@@ -1,0 +1,77 @@
+@model MyBookingsViewModel
+@{
+    ViewData["Title"] = "Mes séjours";
+    string PageUrl(int page) =>
+        $"/reservations?q={Uri.EscapeDataString(Model.Q ?? "")}&statut={Model.Statut}&tri={Model.Tri}&page={page}";
+    var sorts = new (string Key, string Label)[]
+    {
+        ("arrivee-desc", "Arrivée, plus récente d'abord"),
+        ("arrivee-asc", "Arrivée, plus ancienne d'abord"),
+        ("creation-desc", "Date de réservation"),
+        ("montant-desc", "Montant décroissant"),
+        ("montant-asc", "Montant croissant")
+    };
+    var filters = new (string Key, string Label)[] { ("", "Tous"), ("avenir", "À venir"), ("passes", "Passés"), ("annules", "Annulés") };
+}
+<section class="wrap page">
+    <p class="kicker">Espace client</p>
+    <h1>Mes séjours</h1>
+
+    <form method="get" action="/reservations" class="toolbar">
+        <input type="search" name="q" value="@Model.Q" placeholder="Référence ou chambre" />
+        <select name="statut">
+            @foreach (var f in filters)
+            {
+                if (f.Key == (Model.Statut ?? ""))
+                {
+                    <option value="@f.Key" selected>@f.Label</option>
+                }
+                else
+                {
+                    <option value="@f.Key">@f.Label</option>
+                }
+            }
+        </select>
+        <select name="tri">
+            @foreach (var so in sorts)
+            {
+                if (so.Key == Model.Tri)
+                {
+                    <option value="@so.Key" selected>@so.Label</option>
+                }
+                else
+                {
+                    <option value="@so.Key">@so.Label</option>
+                }
+            }
+        </select>
+        <button type="submit" class="btn">Filtrer</button>
+    </form>
+
+    @if (Model.Result.Total == 0)
+    {
+        <p class="empty">Aucun séjour ne correspond. <a href="/chambres">Voir les chambres</a></p>
+    }
+    else
+    {
+        <table class="list">
+            <thead>
+                <tr><th>Référence</th><th>Chambre</th><th>Dates</th><th>Statut</th><th class="num">Montant</th><th></th></tr>
+            </thead>
+            <tbody>
+                @foreach (var r in Model.Result.Items)
+                {
+                    <tr>
+                        <td><a href="/reservations/@r.Id"><strong>@r.Reference</strong></a></td>
+                        <td>@r.Room?.RoomType?.Name <span class="muted">n° @r.Room?.Number</span></td>
+                        <td>@r.CheckIn.ToString("dd/MM/yy") → @r.CheckOut.ToString("dd/MM/yy") <span class="muted">(@r.Nights n.)</span></td>
+                        <td><span class="status status--@r.Status.ToString().ToLowerInvariant()">@r.Status.Label()</span></td>
+                        <td class="num">@Labels.Money(r.TotalAmount)</td>
+                        <td class="num"><a href="/reservations/@r.Id/bon.pdf">PDF</a></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        <partial name="_Pager" model="new PagerModel { Page = Model.Result.Page, TotalPages = Model.Result.TotalPages, Total = Model.Result.Total, From = Model.Result.From, To = Model.Result.To, Url = PageUrl }" />
+    }
+</section>

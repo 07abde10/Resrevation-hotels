@@ -1,0 +1,17 @@
+@{
+    var code = ViewBag.Code is int c ? c : 500;
+    ViewData["Title"] = code == 404 ? "Page introuvable" : "Erreur";
+}
+<section class="wrap narrow page">
+    <p class="kicker">Erreur @code</p>
+    @if (code == 404)
+    {
+        <h1>Cette page n'existe pas, ou plus.</h1>
+        <p>Le lien est peut-être ancien. Repartez de <a href="/chambres">la liste des chambres</a>.</p>
+    }
+    else
+    {
+        <h1>Quelque chose s'est mal passé de notre côté.</h1>
+        <p>L'incident est enregistré. Réessayez dans un instant, ou appelez la réception au @HotelInfo.Phone.</p>
+    }
+</section>

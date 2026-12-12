@@ -1,0 +1,31 @@
+@model RoomsViewModel
+@{
+    ViewData["Title"] = "Chambres";
+}
+<section class="wrap page">
+    <p class="kicker">Disponibilités</p>
+    @if (Model.Searched && Model.Error is null)
+    {
+        <h1>Du @Labels.Date(Model.Search.Arrivee) au @Labels.Date(Model.Search.Depart)</h1>
+        <p class="lede">@Model.Search.Nights nuit(s), @Model.Search.Guests voyageur(s). Les prix comprennent le petit-déjeuner.</p>
+    }
+    else
+    {
+        <h1>Les chambres</h1>
+        <p class="lede">Choisissez vos dates pour voir ce qui est libre et le prix exact du séjour.</p>
+    }
+
+    <partial name="_SearchBar" model="Model.Search" />
+
+    @if (Model.Error is not null)
+    {
+        <p class="notice">@Model.Error</p>
+    }
+
+    <div class="rooms">
+        @foreach (var offer in Model.Rooms)
+        {
+            <partial name="_RoomRow" model="new RoomRowModel { Offer = offer, Search = Model.Search, Searched = Model.Searched && Model.Error is null }" />
+        }
+    </div>
+</section>

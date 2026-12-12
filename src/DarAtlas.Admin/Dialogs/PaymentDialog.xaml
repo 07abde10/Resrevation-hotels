@@ -1,0 +1,52 @@
+<Window x:Class="DarAtlas.Admin.Dialogs.PaymentDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Style="{StaticResource DialogWindow}" Width="520" Title="Paiement">
+    <StackPanel Margin="34,26,34,24">
+        <TextBlock Text="CAISSE" Style="{StaticResource Eyebrow}"/>
+        <TextBlock Text="Encaisser un paiement" Style="{StaticResource PageTitle}" FontSize="24"/>
+
+        <TextBlock Text="Réservation" Style="{StaticResource FieldLabel}"/>
+        <ComboBox x:Name="ReservationBox" DisplayMemberPath="Label" IsEditable="True" TextSearch.TextPath="Label" SelectionChanged="Reservation_Changed"/>
+        <TextBlock x:Name="BalanceText" Style="{StaticResource Muted}" Margin="0,6,0,0"/>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="16"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+                <TextBlock Text="Montant (MAD)" Style="{StaticResource FieldLabel}"/>
+                <TextBox x:Name="AmountBox" FontSize="16"/>
+            </StackPanel>
+            <StackPanel Grid.Column="2">
+                <TextBlock Text="Mode" Style="{StaticResource FieldLabel}"/>
+                <ComboBox x:Name="MethodBox"/>
+            </StackPanel>
+        </Grid>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="16"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+                <TextBlock Text="Date" Style="{StaticResource FieldLabel}"/>
+                <DatePicker x:Name="PaidDatePicker"/>
+            </StackPanel>
+            <StackPanel Grid.Column="2">
+                <TextBlock Text="Référence (n° de virement, de ticket…)" Style="{StaticResource FieldLabel}"/>
+                <TextBox x:Name="ReferenceBox"/>
+            </StackPanel>
+        </Grid>
+
+        <TextBlock x:Name="ErrorText" Foreground="{StaticResource AccentBrush}" TextWrapping="Wrap" Margin="0,12,0,0" Visibility="Collapsed"/>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,22,0,0">
+            <Button Content="Annuler" IsCancel="True"/>
+            <Button Content="Encaisser" Style="{StaticResource PrimaryButton}" IsDefault="True" Margin="0" Click="Save_Click"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

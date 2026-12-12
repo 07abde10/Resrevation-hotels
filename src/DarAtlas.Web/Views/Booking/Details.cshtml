@@ -1,0 +1,45 @@
+@model Reservation
+@{
+    ViewData["Title"] = Model.Reference;
+    var canCancel = Model.IsOpen && Model.CheckIn > DateTime.Today;
+}
+<section class="wrap page">
+    <p class="kicker"><a href="/reservations">Mes séjours</a> / @Model.Reference</p>
+    <div class="booking-head">
+        <div>
+            <h1>@Model.Room?.RoomType?.Name</h1>
+            <p class="lede">@Labels.LongDate(Model.CheckIn) → @Labels.LongDate(Model.CheckOut)</p>
+            <p><span class="status status--@Model.Status.ToString().ToLowerInvariant()">@Model.Status.Label()</span></p>
+        </div>
+        <img class="qr" src="/reservations/@Model.Id/qr.png" alt="QR code de la réservation" width="132" height="132" />
+    </div>
+
+    <div class="checkout">
+        <dl class="summary">
+            <dt>Référence</dt><dd>@Model.Reference</dd>
+            <dt>Chambre</dt><dd>n° @Model.Room?.Number, @(Model.Room?.Floor == 1 ? "rez-de-patio" : $"{Model.Room?.Floor}e étage")</dd>
+            <dt>Nuits</dt><dd>@Model.Nights</dd>
+            <dt>Voyageurs</dt><dd>@Model.Adults adulte(s)@(Model.Children > 0 ? $", {Model.Children} enfant(s)" : "")</dd>
+            @if (!string.IsNullOrWhiteSpace(Model.SpecialRequests))
+            {
+                <dt>Votre demande</dt><dd>@Model.SpecialRequests</dd>
+            }
+            <dt>Réservé le</dt><dd>@Model.CreatedAt.ToString("dd/MM/yyyy à HH:mm")</dd>
+        </dl>
+
+        <aside class="quote quote--side">
+            <table class="plain">
+                <tr><td>Montant du séjour</td><td class="num">@Labels.Money(Model.TotalAmount)</td></tr>
+                <tr><td>Déjà réglé</td><td class="num">@Labels.Money(Model.Paid)</td></tr>
+                <tr class="total"><td>Reste à payer</td><td class="num">@Labels.Money(Model.Status == ReservationStatus.Cancelled ? 0 : Model.Balance)</td></tr>
+            </table>
+            <a class="btn btn--big" href="/reservations/@Model.Id/bon.pdf">Télécharger le bon (PDF)</a>
+            @if (canCancel)
+            {
+                <form method="post" asp-action="Cancel" asp-route-id="@Model.Id" onsubmit="return confirm('Annuler cette réservation ?');">
+                    <button type="submit" class="linklike danger">Annuler la réservation</button>
+                </form>
+            }
+        </aside>
+    </div>
+</section>

@@ -1,0 +1,66 @@
+<Window x:Class="DarAtlas.Admin.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Dar Atlas · Back-office" Width="1360" Height="840" MinWidth="1100" MinHeight="680"
+        WindowStartupLocation="CenterScreen" WindowState="Maximized"
+        Background="{StaticResource PaperBrush}" FontFamily="{StaticResource SansFont}" FontSize="13">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="228"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Sidebar -->
+        <Border Background="{StaticResource PaperDeepBrush}" BorderBrush="{StaticResource RuleBrush}" BorderThickness="0,0,1,0">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Top" Margin="24,26,20,22">
+                    <TextBlock Text="Dar Atlas" FontFamily="{StaticResource SerifFont}" FontSize="24" Foreground="{StaticResource InkBrush}"/>
+                    <TextBlock x:Name="TodayText" Foreground="{StaticResource MutedBrush}" Margin="0,2,0,0"/>
+                </StackPanel>
+
+                <Border DockPanel.Dock="Bottom" BorderBrush="{StaticResource RuleBrush}" BorderThickness="0,1,0,0" Padding="24,14,20,18">
+                    <StackPanel>
+                        <TextBlock x:Name="UserName" FontWeight="SemiBold" Foreground="{StaticResource InkBrush}"/>
+                        <TextBlock x:Name="UserRole" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,8"/>
+                        <Button Content="Se déconnecter" Style="{StaticResource LinkButton}" HorizontalAlignment="Left" Click="Logout_Click"/>
+                    </StackPanel>
+                </Border>
+
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <RadioButton Style="{StaticResource NavItem}" Tag="dashboard" Content="Aujourd'hui" Checked="Nav_Checked" x:Name="FirstNav"/>
+                        <RadioButton Style="{StaticResource NavItem}" Tag="reservations" Content="Réservations" Checked="Nav_Checked"/>
+                        <RadioButton Style="{StaticResource NavItem}" Tag="planning" Content="Planning des chambres" Checked="Nav_Checked"/>
+                        <RadioButton Style="{StaticResource NavItem}" Tag="payments" Content="Paiements" Checked="Nav_Checked"/>
+                        <RadioButton Style="{StaticResource NavItem}" Tag="clients" Content="Clients" Checked="Nav_Checked"/>
+
+                        <TextBlock Text="LA MAISON" Style="{StaticResource FieldLabel}" Margin="23,20,0,6"/>
+                        <RadioButton Style="{StaticResource NavItem}" Tag="rooms" Content="Chambres" Checked="Nav_Checked"/>
+                        <RadioButton Style="{StaticResource NavItem}" Tag="types" Content="Types, photos et tarifs" Checked="Nav_Checked"/>
+
+                        <TextBlock Text="SUIVI" Style="{StaticResource FieldLabel}" Margin="23,20,0,6"/>
+                        <RadioButton Style="{StaticResource NavItem}" Tag="alerts" Checked="Nav_Checked">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="Alertes"/>
+                                <Border x:Name="AlertBadge" Background="{StaticResource AccentBrush}" Padding="6,0" Margin="8,0,0,0" Visibility="Collapsed">
+                                    <TextBlock x:Name="AlertCount" Foreground="{StaticResource PaperBrush}" FontSize="11" FontWeight="SemiBold"/>
+                                </Border>
+                            </StackPanel>
+                        </RadioButton>
+                        <RadioButton Style="{StaticResource NavItem}" Tag="notifications" Content="Emails envoyés" Checked="Nav_Checked"/>
+                        <RadioButton Style="{StaticResource NavItem}" Tag="data" Content="Import / export" Checked="Nav_Checked"/>
+                        <RadioButton Style="{StaticResource NavItem}" Tag="staff" Content="Équipe" Checked="Nav_Checked" x:Name="StaffNav"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+
+        <!-- Content -->
+        <DockPanel Grid.Column="1">
+            <Border DockPanel.Dock="Bottom" BorderBrush="{StaticResource RuleBrush}" BorderThickness="0,1,0,0" Padding="36,6">
+                <TextBlock x:Name="StatusText" Foreground="{StaticResource MutedBrush}" Text="Prêt."/>
+            </Border>
+            <ContentControl x:Name="Host" Focusable="False"/>
+        </DockPanel>
+    </Grid>
+</Window>

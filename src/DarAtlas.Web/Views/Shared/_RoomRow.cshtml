@@ -1,0 +1,51 @@
+@model RoomRowModel
+@{
+    var t = Model.Offer.Type;
+    var detailUrl = Model.Searched
+        ? $"/chambres/{t.Id}?arrivee={Model.Search.Arrivee:yyyy-MM-dd}&depart={Model.Search.Depart:yyyy-MM-dd}&adultes={Model.Search.Adultes}&enfants={Model.Search.Enfants}"
+        : $"/chambres/{t.Id}";
+    var unavailable = Model.Searched && (Model.Offer.FreeRooms == 0 || !Model.Offer.FitsGuests);
+}
+<article class="room @(unavailable ? "room--off" : "")">
+    <a class="room__img" href="@detailUrl">
+        @if (t.CoverFile is string cover)
+        {
+            <img src="/media/@cover" alt="@t.Name" loading="lazy" />
+        }
+        else
+        {
+            <span class="room__noimg">@t.Name</span>
+        }
+    </a>
+    <div class="room__text">
+        <h3><a href="@detailUrl">@t.Name</a></h3>
+        <p>@t.ShortDescription</p>
+        <p class="facts">@t.AreaM2 m² <i>/</i> @t.BedLayout <i>/</i> jusqu'à @t.Capacity pers.</p>
+    </div>
+    <div class="room__price">
+        @if (Model.Searched && Model.Offer.Total is decimal total)
+        {
+            <p class="price">@Labels.Money(total)</p>
+            <p class="muted">pour @(Model.Search.Nights > 1 ? $"{Model.Search.Nights} nuits" : "1 nuit")</p>
+            @if (!Model.Offer.FitsGuests)
+            {
+                <p class="tag tag--off">Trop petite pour @Model.Search.Guests</p>
+            }
+            else if (Model.Offer.FreeRooms == 0)
+            {
+                <p class="tag tag--off">Complet</p>
+            }
+            else
+            {
+                <p class="tag">@(Model.Offer.FreeRooms == 1 ? "Dernière chambre" : $"{Model.Offer.FreeRooms} libres")</p>
+                <a class="btn" href="/reservations/nouvelle?type=@t.Id&arrivee=@Model.Search.Arrivee.ToString("yyyy-MM-dd")&depart=@Model.Search.Depart.ToString("yyyy-MM-dd")&adultes=@Model.Search.Adultes&enfants=@Model.Search.Enfants">Réserver</a>
+            }
+        }
+        else
+        {
+            <p class="muted">à partir de</p>
+            <p class="price">@Labels.Money(t.BasePrice)</p>
+            <p class="muted">la nuit</p>
+        }
+    </div>
+</article>

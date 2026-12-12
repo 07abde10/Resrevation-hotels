@@ -1,0 +1,46 @@
+<UserControl x:Class="DarAtlas.Admin.Pages.AlertsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="40,30,40,20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <DockPanel>
+            <Button DockPanel.Dock="Right" Content="Actualiser" Margin="0" VerticalAlignment="Bottom" Click="Refresh_Click"/>
+            <StackPanel>
+                <TextBlock Text="SUIVI" Style="{StaticResource Eyebrow}"/>
+                <TextBlock Text="Alertes" Style="{StaticResource PageTitle}"/>
+                <TextBlock x:Name="SummaryText" Style="{StaticResource Muted}" Margin="0,4,0,0"/>
+            </StackPanel>
+        </DockPanel>
+
+        <Border Grid.Row="1" BorderBrush="{StaticResource InkBrush}" BorderThickness="0,1,0,0" Margin="0,22,0,0">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <ItemsControl x:Name="AlertList">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border BorderBrush="{StaticResource RuleBrush}" BorderThickness="0,0,0,1" Padding="0,14">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="100"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{Binding LevelLabel}" Foreground="{Binding Level, Converter={StaticResource StatusBrush}}" FontWeight="SemiBold" FontSize="12"/>
+                                    <StackPanel Grid.Column="1">
+                                        <TextBlock Text="{Binding Title}" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource InkBrush}"/>
+                                        <TextBlock Text="{Binding Detail}" Foreground="{StaticResource InkSoftBrush}" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                    <Button Grid.Column="2" Content="Ouvrir" VerticalAlignment="Center" Margin="16,0,0,0" Tag="{Binding ReservationId}"
+                                            Click="Open_Click" Visibility="{Binding HasReservation, Converter={StaticResource BoolToVisibility}}"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</UserControl>

@@ -1,0 +1,60 @@
+<UserControl x:Class="DarAtlas.Admin.Pages.PaymentsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:DarAtlas.Admin.Controls">
+    <Grid Margin="40,30,40,20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <DockPanel>
+            <Button DockPanel.Dock="Right" Content="Encaisser un paiement" Style="{StaticResource PrimaryButton}" Margin="0" VerticalAlignment="Bottom" Click="New_Click"/>
+            <StackPanel>
+                <TextBlock Text="CAISSE" Style="{StaticResource Eyebrow}"/>
+                <TextBlock Text="Paiements" Style="{StaticResource PageTitle}"/>
+            </StackPanel>
+        </DockPanel>
+
+        <DockPanel Grid.Row="1" Margin="0,22,0,14" LastChildFill="False">
+            <WrapPanel DockPanel.Dock="Left">
+                <StackPanel Margin="0,0,14,0">
+                    <TextBlock Text="Recherche" Style="{StaticResource FieldLabel}" Margin="0,0,0,4"/>
+                    <TextBox x:Name="SearchBox" Width="230" Tag="Réservation, client, référence" TextChanged="Filter_Changed"/>
+                </StackPanel>
+                <StackPanel Margin="0,0,14,0">
+                    <TextBlock Text="Mode" Style="{StaticResource FieldLabel}" Margin="0,0,0,4"/>
+                    <ComboBox x:Name="MethodBox" Width="140" SelectionChanged="Filter_Changed"/>
+                </StackPanel>
+                <StackPanel Margin="0,0,14,0">
+                    <TextBlock Text="Du" Style="{StaticResource FieldLabel}" Margin="0,0,0,4"/>
+                    <DatePicker x:Name="FromPicker" Width="130" SelectedDateChanged="Filter_Changed"/>
+                </StackPanel>
+                <StackPanel Margin="0,0,14,0">
+                    <TextBlock Text="Au" Style="{StaticResource FieldLabel}" Margin="0,0,0,4"/>
+                    <DatePicker x:Name="ToPicker" Width="130" SelectedDateChanged="Filter_Changed"/>
+                </StackPanel>
+            </WrapPanel>
+            <StackPanel DockPanel.Dock="Right" VerticalAlignment="Bottom" Orientation="Horizontal">
+                <TextBlock x:Name="TotalText" FontFamily="{StaticResource SerifFont}" FontSize="18" VerticalAlignment="Center" Margin="0,0,18,0"/>
+                <Button x:Name="DeleteButton" Content="Supprimer" Style="{StaticResource DangerButton}" Margin="0" Click="Delete_Click"/>
+            </StackPanel>
+        </DockPanel>
+
+        <DataGrid x:Name="ResultsGrid" Grid.Row="2">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="DATE" Binding="{Binding PaidAt, StringFormat=dd/MM/yyyy HH:mm}" Width="130"/>
+                <DataGridTextColumn Header="RÉSERVATION" Binding="{Binding Reservation}" Width="120" FontWeight="SemiBold"/>
+                <DataGridTextColumn Header="CLIENT" Binding="{Binding Client}" Width="*"/>
+                <DataGridTextColumn Header="MODE" Binding="{Binding Method, Converter={StaticResource EnumLabel}}" SortMemberPath="Method" Width="120"/>
+                <DataGridTextColumn Header="RÉFÉRENCE" Binding="{Binding Reference}" Width="120"/>
+                <DataGridTextColumn Header="ENCAISSÉ PAR" Binding="{Binding ReceivedBy}" Width="140"/>
+                <DataGridTextColumn Header="MONTANT" Binding="{Binding Amount, Converter={StaticResource Money}}" SortMemberPath="Amount" Width="120"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <c:PagerControl x:Name="Pager" Grid.Row="3" Margin="0,8,0,0"/>
+    </Grid>
+</UserControl>

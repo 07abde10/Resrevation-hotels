@@ -1,0 +1,78 @@
+<UserControl x:Class="DarAtlas.Admin.Pages.PlanningPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="40,30,40,20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="300"/>
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Grid.ColumnSpan="2">
+            <TextBlock Text="DISPONIBILITÉ" Style="{StaticResource Eyebrow}"/>
+            <TextBlock Text="Planning des chambres" Style="{StaticResource PageTitle}"/>
+            <TextBlock Style="{StaticResource Muted}" Margin="0,4,0,0"
+                       Text="Double-cliquez sur une case libre pour créer une réservation, sur un séjour pour l'ouvrir."/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Grid.ColumnSpan="2" Orientation="Horizontal" Margin="0,20,0,14">
+            <Button Content="← 7 jours" Click="Back_Click"/>
+            <Button Content="Aujourd'hui" Click="Today_Click"/>
+            <Button Content="7 jours →" Click="Forward_Click"/>
+            <DatePicker x:Name="StartPicker" Width="140" Margin="8,0,0,0" SelectedDateChanged="StartPicker_Changed"/>
+            <StackPanel Orientation="Horizontal" Margin="28,0,0,0" VerticalAlignment="Center">
+                <Border Width="14" Height="14" Background="{StaticResource AccentSoftBrush}" BorderBrush="{StaticResource AccentBrush}" BorderThickness="2,0,0,0"/>
+                <TextBlock Text="Confirmée" Margin="6,0,16,0" Foreground="{StaticResource MutedBrush}"/>
+                <Border Width="14" Height="14" Background="{StaticResource OchreSoftBrush}" BorderBrush="{StaticResource OchreBrush}" BorderThickness="2,0,0,0"/>
+                <TextBlock Text="En attente" Margin="6,0,16,0" Foreground="{StaticResource MutedBrush}"/>
+                <Border Width="14" Height="14" Background="{StaticResource OliveSoftBrush}" BorderBrush="{StaticResource OliveBrush}" BorderThickness="2,0,0,0"/>
+                <TextBlock Text="En séjour" Margin="6,0,16,0" Foreground="{StaticResource MutedBrush}"/>
+                <Border Width="14" Height="14" Background="#D6CEC0"/>
+                <TextBlock Text="Fermée" Margin="6,0,0,0" Foreground="{StaticResource MutedBrush}"/>
+            </StackPanel>
+        </StackPanel>
+
+        <Border Grid.Row="2" BorderBrush="{StaticResource InkBrush}" BorderThickness="0,1,0,1">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+                <Grid x:Name="Board" SnapsToDevicePixels="True"/>
+            </ScrollViewer>
+        </Border>
+
+        <!-- closures -->
+        <DockPanel Grid.Row="2" Grid.Column="1" Margin="28,0,0,0">
+            <StackPanel DockPanel.Dock="Top">
+                <TextBlock Text="Fermetures" Style="{StaticResource SectionTitle}"/>
+                <TextBlock Text="Travaux, usage privé… La chambre n'est plus proposée à la vente sur ces nuits." Style="{StaticResource Muted}" Margin="0,0,0,12"/>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                    <Button Content="Fermer une chambre" Click="AddClosure_Click"/>
+                    <Button Content="Supprimer" Style="{StaticResource DangerButton}" Click="RemoveClosure_Click"/>
+                </StackPanel>
+            </StackPanel>
+            <ListBox x:Name="ClosureList" Background="Transparent" BorderThickness="0,1,0,0" BorderBrush="{StaticResource RuleBrush}">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Margin="0,6">
+                            <TextBlock FontWeight="SemiBold">
+                                <Run Text="Chambre"/>
+                                <Run Text="{Binding Room.Number, Mode=OneWay}"/>
+                            </TextBlock>
+                            <TextBlock Foreground="{StaticResource InkSoftBrush}">
+                                <Run Text="{Binding StartDate, StringFormat=dd/MM/yyyy, Mode=OneWay}"/>
+                                <Run Text="→"/>
+                                <Run Text="{Binding EndDate, StringFormat=dd/MM/yyyy, Mode=OneWay}"/>
+                            </TextBlock>
+                            <TextBlock Text="{Binding Reason}" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </DockPanel>
+
+        <TextBlock x:Name="SummaryText" Grid.Row="3" Style="{StaticResource Muted}" Margin="0,10,0,0"/>
+    </Grid>
+</UserControl>

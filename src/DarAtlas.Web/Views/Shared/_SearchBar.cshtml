@@ -1,0 +1,44 @@
+@model StaySearch
+<form class="ledger" method="get" action="/chambres">
+    <label class="ledger__cell">
+        <span>Arrivée</span>
+        <input type="date" name="arrivee" value="@Model.Arrivee.ToString("yyyy-MM-dd")" min="@DateTime.Today.ToString("yyyy-MM-dd")" required data-arrival />
+    </label>
+    <label class="ledger__cell">
+        <span>Départ</span>
+        <input type="date" name="depart" value="@Model.Depart.ToString("yyyy-MM-dd")" min="@DateTime.Today.AddDays(1).ToString("yyyy-MM-dd")" required data-departure />
+    </label>
+    <label class="ledger__cell ledger__cell--narrow">
+        <span>Adultes</span>
+        <select name="adultes">
+            @for (var i = 1; i <= 4; i++)
+            {
+                if (i == Model.Adultes)
+                {
+                    <option value="@i" selected>@i</option>
+                }
+                else
+                {
+                    <option value="@i">@i</option>
+                }
+            }
+        </select>
+    </label>
+    <label class="ledger__cell ledger__cell--narrow">
+        <span>Enfants</span>
+        <select name="enfants">
+            @for (var i = 0; i <= 3; i++)
+            {
+                if (i == Model.Enfants)
+                {
+                    <option value="@i" selected>@i</option>
+                }
+                else
+                {
+                    <option value="@i">@i</option>
+                }
+            }
+        </select>
+    </label>
+    <button type="submit" class="ledger__go">Voir ce qui est libre</button>
+</form>

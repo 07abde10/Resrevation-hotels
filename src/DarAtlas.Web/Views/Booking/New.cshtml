@@ -1,0 +1,57 @@
+@model BookingViewModel
+@{
+    ViewData["Title"] = "Réserver";
+    var t = Model.Type;
+    var s = Model.Search;
+}
+<section class="wrap page">
+    <p class="kicker">Réservation, étape finale</p>
+    <h1>@t.Name, @s.Nights nuit(s)</h1>
+
+    @if (Model.Error is not null)
+    {
+        <p class="notice">@Model.Error</p>
+        <p><a href="/chambres/@t.Id">Revenir à la chambre</a> ou <a href="/chambres">voir toutes les chambres</a>.</p>
+    }
+    else
+    {
+        <div class="checkout">
+            <div>
+                <dl class="summary">
+                    <dt>Arrivée</dt><dd>@Labels.LongDate(s.Arrivee), à partir de @HotelInfo.CheckInTime</dd>
+                    <dt>Départ</dt><dd>@Labels.LongDate(s.Depart), avant @HotelInfo.CheckOutTime</dd>
+                    <dt>Voyageurs</dt><dd>@s.Adultes adulte(s)@(s.Enfants > 0 ? $", {s.Enfants} enfant(s)" : "")</dd>
+                    <dt>Au nom de</dt><dd>@Model.Client.FullName · @Model.Client.Email</dd>
+                </dl>
+
+                <form method="post" asp-action="Create" class="form">
+                    <input type="hidden" name="TypeId" value="@t.Id" />
+                    <input type="hidden" name="Arrivee" value="@s.Arrivee.ToString("yyyy-MM-dd")" />
+                    <input type="hidden" name="Depart" value="@s.Depart.ToString("yyyy-MM-dd")" />
+                    <input type="hidden" name="Adultes" value="@s.Adultes" />
+                    <input type="hidden" name="Enfants" value="@s.Enfants" />
+                    <label class="field">
+                        <span>Une demande particulière ? <em>(heure d'arrivée, lit bébé, occasion spéciale…)</em></span>
+                        <textarea name="Demandes" rows="3" maxlength="500">@Model.Demandes</textarea>
+                    </label>
+                    <button type="submit" class="btn btn--big">Confirmer la réservation</button>
+                    <p class="muted small">Rien n'est débité maintenant : vous réglez sur place. Annulation gratuite jusqu'à 48 h avant l'arrivée.</p>
+                </form>
+            </div>
+
+            <aside class="quote quote--side">
+                @if (t.CoverFile is string cover)
+                {
+                    <img src="/media/@cover" alt="" />
+                }
+                <table class="plain">
+                    @foreach (var n in Model.Breakdown)
+                    {
+                        <tr><td>@n.Night.ToString("ddd d MMM", Labels.French)</td><td class="num">@Labels.Money(n.Price)</td></tr>
+                    }
+                    <tr class="total"><td>Total</td><td class="num">@Labels.Money(Model.Total)</td></tr>
+                </table>
+            </aside>
+        </div>
+    }
+</section>

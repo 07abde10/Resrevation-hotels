@@ -1,0 +1,41 @@
+<Window x:Class="DarAtlas.Admin.Dialogs.RoomDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Style="{StaticResource DialogWindow}" Width="480" Title="Chambre">
+    <StackPanel Margin="34,26,34,24">
+        <TextBlock Text="CHAMBRE" Style="{StaticResource Eyebrow}"/>
+        <TextBlock x:Name="TitleText" Text="Nouvelle chambre" Style="{StaticResource PageTitle}" FontSize="24"/>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="16"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+                <TextBlock Text="Numéro" Style="{StaticResource FieldLabel}"/>
+                <TextBox x:Name="NumberBox"/>
+            </StackPanel>
+            <StackPanel Grid.Column="2">
+                <TextBlock Text="Étage" Style="{StaticResource FieldLabel}"/>
+                <TextBox x:Name="FloorBox" Text="1"/>
+            </StackPanel>
+        </Grid>
+
+        <TextBlock Text="Type" Style="{StaticResource FieldLabel}"/>
+        <ComboBox x:Name="TypeBox" DisplayMemberPath="Name"/>
+
+        <TextBlock Text="État" Style="{StaticResource FieldLabel}"/>
+        <ComboBox x:Name="StatusBox"/>
+
+        <TextBlock Text="Notes (visibles par l'équipe)" Style="{StaticResource FieldLabel}"/>
+        <TextBox x:Name="NotesBox" Height="60" TextWrapping="Wrap" AcceptsReturn="True" VerticalContentAlignment="Top"/>
+
+        <TextBlock x:Name="ErrorText" Foreground="{StaticResource AccentBrush}" TextWrapping="Wrap" Margin="0,12,0,0" Visibility="Collapsed"/>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+            <Button Content="Annuler" IsCancel="True"/>
+            <Button Content="Enregistrer" Style="{StaticResource PrimaryButton}" IsDefault="True" Margin="0" Click="Save_Click"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

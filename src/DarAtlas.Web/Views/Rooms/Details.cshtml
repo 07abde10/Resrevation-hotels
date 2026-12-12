@@ -1,0 +1,95 @@
+@model RoomDetailsViewModel
+@{
+    var t = Model.Type;
+    ViewData["Title"] = t.Name;
+    var images = t.Images.OrderByDescending(i => i.IsCover).ThenBy(i => i.SortOrder).ToList();
+    var today = DateTime.Today;
+    var rates = t.Rates.Where(r => r.EndDate >= today).OrderBy(r => r.StartDate).Take(4).ToList();
+}
+<section class="wrap page">
+    <p class="kicker"><a href="/chambres">Chambres</a> / @t.Name</p>
+    <div class="detail">
+        <div class="detail__media">
+            @if (images.Count == 0)
+            {
+                <div class="room__noimg room__noimg--big">@t.Name</div>
+            }
+            else
+            {
+                <img class="detail__main" src="/media/@images[0].FileName" alt="@t.Name" />
+                @if (images.Count > 1)
+                {
+                    <div class="thumbs">
+                        @foreach (var img in images.Skip(1))
+                        {
+                            <img src="/media/@img.FileName" alt="" loading="lazy" />
+                        }
+                    </div>
+                }
+            }
+        </div>
+
+        <div class="detail__text">
+            <h1>@t.Name</h1>
+            <p class="facts">@t.AreaM2 m² <i>/</i> @t.BedLayout <i>/</i> jusqu'à @t.Capacity personnes</p>
+            <p class="lede">@t.Description</p>
+
+            <h3 class="label">Dans la chambre</h3>
+            <ul class="ticks">
+                @foreach (var a in t.AmenityList)
+                {
+                    <li>@a</li>
+                }
+            </ul>
+
+            <h3 class="label">Tarifs</h3>
+            <table class="plain">
+                <tr><td>Tarif habituel</td><td class="num">@Labels.Money(t.BasePrice)</td></tr>
+                @foreach (var r in rates)
+                {
+                    <tr><td>@r.Label <span class="muted">(@r.StartDate.ToString("d MMM", Labels.French) – @r.EndDate.ToString("d MMM", Labels.French))</span></td><td class="num">@Labels.Money(r.PricePerNight)</td></tr>
+                }
+            </table>
+        </div>
+    </div>
+</section>
+
+<section class="wrap block" id="dates">
+    <h2 class="section-title"><span>—</span>Vos dates</h2>
+    <form class="ledger" method="get" action="/chambres/@t.Id#dates">
+        <label class="ledger__cell"><span>Arrivée</span><input type="date" name="arrivee" value="@Model.Search.Arrivee.ToString("yyyy-MM-dd")" min="@today.ToString("yyyy-MM-dd")" required data-arrival /></label>
+        <label class="ledger__cell"><span>Départ</span><input type="date" name="depart" value="@Model.Search.Depart.ToString("yyyy-MM-dd")" min="@today.AddDays(1).ToString("yyyy-MM-dd")" required data-departure /></label>
+        <label class="ledger__cell ledger__cell--narrow"><span>Adultes</span><input type="number" name="adultes" min="1" max="@t.Capacity" value="@Model.Search.Adultes" /></label>
+        <label class="ledger__cell ledger__cell--narrow"><span>Enfants</span><input type="number" name="enfants" min="0" max="3" value="@Model.Search.Enfants" /></label>
+        <button type="submit" class="ledger__go">Calculer le prix</button>
+    </form>
+
+    @if (Model.Error is not null)
+    {
+        <p class="notice">@Model.Error</p>
+    }
+    else if (Model.Searched)
+    {
+        <div class="quote">
+            <table class="plain">
+                @foreach (var n in Model.Breakdown)
+                {
+                    <tr><td>Nuit du @n.Night.ToString("dddd d MMMM", Labels.French)</td><td class="num">@Labels.Money(n.Price)</td></tr>
+                }
+                <tr class="total"><td>Total</td><td class="num">@Labels.Money(Model.Total)</td></tr>
+            </table>
+            <div class="quote__action">
+                @if (Model.FreeRooms > 0)
+                {
+                    <p class="tag">@(Model.FreeRooms == 1 ? "Il en reste une seule" : $"{Model.FreeRooms} chambres libres")</p>
+                    <a class="btn btn--big" href="/reservations/nouvelle?type=@t.Id&arrivee=@Model.Search.Arrivee.ToString("yyyy-MM-dd")&depart=@Model.Search.Depart.ToString("yyyy-MM-dd")&adultes=@Model.Search.Adultes&enfants=@Model.Search.Enfants">Réserver ce séjour</a>
+                }
+                else
+                {
+                    <p class="tag tag--off">Complet sur ces dates</p>
+                    <p class="muted">Essayez de décaler d'un jour, ou regardez <a href="/chambres?arrivee=@Model.Search.Arrivee.ToString("yyyy-MM-dd")&depart=@Model.Search.Depart.ToString("yyyy-MM-dd")&adultes=@Model.Search.Adultes&enfants=@Model.Search.Enfants">les autres chambres</a>.</p>
+                }
+            </div>
+        </div>
+    }
+</section>

@@ -1,0 +1,52 @@
+@model HomeViewModel
+<section class="wrap intro">
+    <div class="intro__text">
+        <p class="kicker">Riad Zitoun el Kedim, médina de Marrakech</p>
+        <h1>@Model.RoomCount chambres autour d'un patio planté d'orangers.</h1>
+        <p class="lede">
+            Une maison du XIX<sup>e</sup> siècle, restaurée sans la transformer en musée. On y prend le petit-déjeuner
+            près de la fontaine, on dîne sur le toit quand il fait doux, et la place Jemaa el-Fna est à sept minutes à pied.
+        </p>
+    </div>
+    <figure class="intro__img">
+        <img src="/media/maison.jpg" alt="Le patio du riad" />
+        <figcaption>Le patio, vu depuis la Chambre 101.</figcaption>
+    </figure>
+</section>
+
+<section class="wrap">
+    <partial name="_SearchBar" model="Model.Search" />
+</section>
+
+<section class="wrap block">
+    <h2 class="section-title"><span>01</span>Les chambres</h2>
+    <div class="rooms">
+        @foreach (var offer in Model.Rooms)
+        {
+            <partial name="_RoomRow" model="new RoomRowModel { Offer = offer, Search = Model.Search, Searched = false }" />
+        }
+    </div>
+</section>
+
+<section class="wrap block">
+    <h2 class="section-title"><span>02</span>Ce qu'il faut savoir</h2>
+    <div class="facts-grid">
+        <div>
+            <h3>Arriver</h3>
+            <p>Les voitures s'arrêtent place des Ferblantiers. Appelez-nous en arrivant : un porteur vient chercher vos bagages,
+               c'est trois minutes de ruelles.</p>
+        </div>
+        <div>
+            <h3>Petit-déjeuner</h3>
+            <p>Servi au patio de 7h30 à 11h : msemen, baghrir, fruits du marché, jus d'orange pressé. Compris dans le prix.</p>
+        </div>
+        <div>
+            <h3>Annuler</h3>
+            <p>Gratuit jusqu'à 48 heures avant l'arrivée, directement depuis votre espace « Mes séjours ».</p>
+        </div>
+        <div>
+            <h3>Payer</h3>
+            <p>Sur place, en espèces ou par carte. Un acompte de 30 % peut être demandé pour les séjours de fin d'année.</p>
+        </div>
+    </div>
+</section>

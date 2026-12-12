@@ -1,0 +1,32 @@
+@model PagerModel
+@if (Model.TotalPages > 1)
+{
+    <nav class="pager" aria-label="Pages">
+        <span class="pager__count">@Model.From–@Model.To sur @Model.Total</span>
+        <span class="pager__links">
+            @if (Model.Page > 1)
+            {
+                <a href="@Model.Url(Model.Page - 1)">← Précédent</a>
+            }
+            @for (var p = 1; p <= Model.TotalPages; p++)
+            {
+                if (p == Model.Page)
+                {
+                    <span class="pager__current">@p</span>
+                }
+                else if (p == 1 || p == Model.TotalPages || Math.Abs(p - Model.Page) <= 1)
+                {
+                    <a href="@Model.Url(p)">@p</a>
+                }
+                else if (Math.Abs(p - Model.Page) == 2)
+                {
+                    <span class="pager__gap">…</span>
+                }
+            }
+            @if (Model.Page < Model.TotalPages)
+            {
+                <a href="@Model.Url(Model.Page + 1)">Suivant →</a>
+            }
+        </span>
+    </nav>
+}
