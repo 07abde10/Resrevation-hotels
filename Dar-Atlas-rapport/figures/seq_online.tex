@@ -1,0 +1,30 @@
+\begin{tikzpicture}[font=\sffamily\scriptsize]
+  \def\H{-13.2}
+  \foreach \x/\n/\t in {0/c/{Navigateur\\(client)},2.9/ctl/{BookingController},5.8/bs/{BookingService},8.7/av/{Availability\\Pricing},11.6/db/{AppDbContext\\(SQLite)},14.5/em/{Notifications\\EmailService}}{
+    \node[box, minimum width=2.4cm, minimum height=0.9cm, font=\sffamily\scriptsize\bfseries] (\n) at (\x,0) {\t};
+    \draw[dashed, draw=muted, line width=0.5pt] (\n.south) -- (\x,\H);
+  }
+  % activations
+  \fill[paperdeep, draw=ink, line width=0.4pt] (2.8,-0.9) rectangle (3.0,-12.6);
+  \fill[paperdeep, draw=ink, line width=0.4pt] (5.7,-1.6) rectangle (5.9,-7.6);
+  \fill[paperdeep, draw=ink, line width=0.4pt] (14.4,-9.4) rectangle (14.6,-11.4);
+
+  \newcommand{\msg}[5]{\draw[->, line width=0.6pt, #5] (#1,#3) -- node[above, font=\sffamily\scriptsize, fill=white, inner sep=1pt] {#4} (#2,#3);}
+  \msg{0}{2.8}{-1.1}{POST /reservations/nouvelle}{}
+  \msg{3.0}{5.7}{-1.8}{BookOnline(client, type, dates, voyageurs)}{}
+  \msg{5.9}{11.5}{-2.5}{RoomTypes.Include(Rates)}{}
+  \msg{5.9}{8.6}{-3.2}{ValidateStay() : dates, 30 nuits max, capacité}{}
+  \msg{5.9}{8.6}{-3.9}{FreeRooms(type, arrivée, départ)}{}
+  \msg{8.8}{11.5}{-4.5}{requête NOT EXISTS}{}
+  \msg{8.6}{5.9}{-5.1}{1re chambre libre (étage, numéro)}{dashed}
+  \msg{5.9}{8.6}{-5.8}{Quote() : somme des nuits}{}
+  \msg{5.9}{11.5}{-6.5}{UniqueReference() puis Add + SaveChanges}{}
+  \msg{5.7}{3.0}{-7.4}{Reservation (Confirmée, source Web)}{dashed}
+  \msg{3.0}{11.5}{-8.2}{LoadFull(id) : client, chambre, type, tarifs, paiements}{}
+  \msg{3.0}{14.4}{-9.6}{await SendAsync(Confirmation(r))}{}
+  \node[font=\sffamily\scriptsize, align=left, anchor=west] at (14.7,-10.2) {Voucher.Build()\\QuestPDF + QR};
+  \node[font=\sffamily\scriptsize, align=left, anchor=west] at (14.7,-11.0) {SMTP ou .eml\\+ EmailLog};
+  \msg{14.4}{3.0}{-11.4}{true / false (ne lève jamais)}{dashed}
+  \msg{2.8}{0}{-12.3}{302 → /reservations/\{id\} + message flash}{dashed}
+
+\end{tikzpicture}

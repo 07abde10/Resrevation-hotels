@@ -1,0 +1,31 @@
+\begin{tikzpicture}[node distance=1.2cm and 1.4cm]
+  % utilisateurs
+  \actor{cli}{(1.2,4.6)}{Client\\(navigateur)}
+  \actor{staff}{(9.4,4.6)}{Personnel\\(poste Windows)}
+
+  % applications
+  \node[proj, minimum width=4.2cm] (web) at (2.6,2.2) {\textbf{DarAtlas.Web}\\[1pt]\scriptsize ASP.NET Core MVC (.NET 8)\\\scriptsize Controllers · Views · wwwroot};
+  \node[proj, minimum width=4.2cm] (admin) at (8.0,2.2) {\textbf{DarAtlas.Admin}\\[1pt]\scriptsize WPF (.NET 8, Windows)\\\scriptsize Pages · Dialogs · Controls};
+
+  % bibliothèque commune
+  \node[core, minimum width=9.6cm, minimum height=1.6cm] (core) at (5.3,-0.2) {};
+  \node[font=\sffamily\small\bfseries, anchor=north west] at ($(core.north west)+(0.15,-0.08)$) {DarAtlas.Core \normalfont\sffamily\scriptsize(bibliothèque de classes)};
+  \node[box, font=\sffamily\scriptsize, anchor=south west] (ent) at ($(core.south west)+(0.2,0.15)$) {Entités};
+  \node[box, font=\sffamily\scriptsize, right=0.18cm of ent] (ctx) {AppDbContext\\(EF Core)};
+  \node[box, font=\sffamily\scriptsize, right=0.18cm of ctx] (svc) {Services : tarifs, dispo,\\PDF, QR, email, Excel/CSV, alertes};
+  \node[box, font=\sffamily\scriptsize, right=0.18cm of svc] (seed) {Données\\de démo};
+
+  % stockage
+  \node[store] (db) at (ctx |- 0,-2.9) {SQLite\\\scriptsize daratlas.db};
+  \node[softbox, font=\sffamily\scriptsize, align=left] (files) at (svc |- 0,-2.9) {\textbf{\%LOCALAPPDATA\%\textbackslash DarAtlas\textbackslash}\\images\textbackslash\ \ photos des chambres\\logs\textbackslash\ \ \ \ journaux Serilog\\outbox\textbackslash\ \ emails .eml};
+  \node[box, fill=tealsoft, draw=teal] (smtp) at (10.6,-2.9) {Serveur SMTP\\\scriptsize (optionnel)};
+
+  % liens
+  \draw[flow] (cli.south) -- node[lbl, right] {HTTP :5080} (cli.south |- web.north);
+  \draw[flow] (staff.south) -- node[lbl, left] {connexion par rôle} (staff.south |- admin.north);
+  \draw[flow] (web.south) -- node[lbl, left] {référence projet} (web.south |- core.north);
+  \draw[flow] (admin.south) -- (admin.south |- core.north);
+  \draw[flow] (ctx.south) -- node[lbl,right]{SQL} (db.north);
+  \draw[flow] (svc.south) -- (svc.south |- files.north);
+  \draw[flow] (core.east) -| node[lbl, pos=0.75, right] {MailKit} (smtp.north);
+\end{tikzpicture}

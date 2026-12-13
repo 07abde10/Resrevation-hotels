@@ -1,0 +1,1040 @@
+% =====================================================================
+%  Rapport de mini-projet .NET : Dar Atlas, application de réservation
+%  Compilation : pdflatex rapport.tex (deux passes pour la table des matières)
+% =====================================================================
+\documentclass[11pt,a4paper]{report}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{mathpazo}
+\usepackage[scaled=0.92]{helvet}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage[a4paper, top=2.5cm, bottom=2.5cm, left=2.6cm, right=2.4cm, headheight=14pt]{geometry}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{babel}
+\usepackage{booktabs, tabularx, longtable, array, multirow}
+\usepackage{listings}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{csquotes}
+\usepackage{amssymb}
+\newcommand{\oui}{\textcolor{olive}{\ensuremath{\checkmark}}}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\input{figures/style}
+
+% ---------- mise en page ----------
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\sloppy
+\renewcommand{\arraystretch}{1.25}
+\setlist{itemsep=0.15em, topsep=0.35em}
+\captionsetup{font={small,sf}, labelfont={bf,color=accent}, labelsep=period, justification=centering}
+
+\titleformat{\chapter}[display]
+  {\normalfont\sffamily\color{ink}}
+  {\large\bfseries\color{accent}\MakeUppercase{\chaptertitlename}\ \thechapter}
+  {6pt}
+  {\Huge\bfseries}
+  [\vspace{2pt}{\color{rulec}\titlerule[1.2pt]}]
+\titleformat{name=\chapter, numberless}[display]
+  {\normalfont\sffamily\color{ink}}{}{0pt}{\Huge\bfseries}[\vspace{2pt}{\color{rulec}\titlerule[1.2pt]}]
+\titlespacing*{\chapter}{0pt}{-10pt}{22pt}
+\titleformat{\section}{\normalfont\sffamily\Large\bfseries\color{ink}}{\color{accent}\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalfont\sffamily\large\bfseries\color{inksoft}}{\color{accent}\thesubsection}{0.8em}{}
+\titleformat{\subsubsection}{\normalfont\sffamily\normalsize\bfseries\color{inksoft}}{}{0em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{muted}Dar Atlas · Application de réservation d'hôtel}
+\fancyhead[R]{\sffamily\small\color{muted}\leftmark}
+\fancyfoot[C]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulec}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\sffamily\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% ---------- code ----------
+\lstdefinestyle{cs}{
+  language=[Sharp]C,
+  basicstyle=\ttfamily\footnotesize\color{ink},
+  keywordstyle=\color{teal}\bfseries,
+  commentstyle=\color{muted}\itshape,
+  stringstyle=\color{accent},
+  numbers=left, numberstyle=\tiny\color{muted}, numbersep=8pt,
+  backgroundcolor=\color{paper},
+  frame=leftline, framerule=2pt, rulecolor=\color{accent},
+  xleftmargin=16pt, framexleftmargin=6pt,
+  breaklines=true, breakatwhitespace=true, showstringspaces=false,
+  tabsize=4, columns=fullflexible, keepspaces=true,
+  morekeywords={var, async, await, record, init, is, not, and, or, switch, when, nameof, get, set, required},
+  captionpos=b, abovecaptionskip=6pt,
+  extendedchars=true, inputencoding=utf8,
+  literate={é}{{\'e}}1 {è}{{\`e}}1 {ê}{{\^e}}1 {à}{{\`a}}1 {â}{{\^a}}1 {ç}{{\c{c}}}1 {ô}{{\^o}}1 {î}{{\^i}}1 {ù}{{\`u}}1 {û}{{\^u}}1
+           {É}{{\'E}}1 {À}{{\`A}}1 {«}{{\guillemotleft}}1 {»}{{\guillemotright}}1 {→}{{$\to$}}1 {·}{{$\cdot$}}1 {’}{{'}}1
+}
+\lstdefinestyle{plain}{style=cs, language={}, numbers=none, keywordstyle=\color{ink}, float=false}
+\lstset{style=cs}
+\renewcommand{\lstlistingname}{Extrait}
+\renewcommand{\lstlistlistingname}{Liste des extraits de code}
+
+% ---------- encadrés ----------
+\newtcolorbox{note}[1][]{colback=paper, colframe=olive, boxrule=0pt, leftrule=3pt, arc=0pt, left=8pt, right=8pt, top=5pt, bottom=5pt, fontupper=\small, title={#1}, coltitle=olive, fonttitle=\sffamily\small\bfseries, attach title to upper={\ \ }}
+\newtcolorbox{attention}[1][]{colback=accentsoft!45, colframe=accent, boxrule=0pt, leftrule=3pt, arc=0pt, left=8pt, right=8pt, top=5pt, bottom=5pt, fontupper=\small, title={#1}, coltitle=accent, fonttitle=\sffamily\small\bfseries, attach title to upper={\ \ }}
+
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\MAD}{\,MAD}
+
+\hypersetup{pdftitle={Dar Atlas : application de réservation d'hôtel}, pdfauthor={Bouhassi Abdelwahab, Fatima Ezzahra Ben Karroum, Saad Chebani, Hind El Fatimi, Salma Ait Ahmidouch}}
+
+% =====================================================================
+\begin{document}
+
+% ---------------------------------------------------------------- garde
+\begin{titlepage}
+  \newgeometry{top=2.5cm, bottom=2.5cm, left=3cm, right=3cm}
+  \begin{center}
+    \vspace*{0.8cm}
+    {\includegraphics[height=7cm]{Logo.png}}\\[1.6cm]
+    {\sffamily\bfseries\large\color{accent} RAPPORT DE MINI-PROJET}\\[0.8cm]
+    {\fontsize{34}{40}\selectfont\sffamily\bfseries\color{ink} Application de réservation d'hôtel}\\[2.4cm]
+
+    {\sffamily\small\color{muted} Réalisé par}\\[8pt]
+    {\large\color{ink} Bouhassi Abdelwahab · Fatima Ezzahra Ben Karroum\\[8pt]
+     Saad Chebani · Hind El Fatimi · Salma Ait Ahmidouch}\\[1.8cm]
+
+    {\sffamily\small\color{muted} Encadré par}\\[8pt]
+    {\large\color{ink} Ali IDMANSOUR}\\[2.2cm]
+
+    {\sffamily\small\color{muted} 4ème Génie Informatique et Réseaux · [Module : Programmation .NET]}\\[4pt]
+    {\sffamily\small\color{muted} Soutenu le 16/12/2026 · Année universitaire 2026--2027}
+  \end{center}
+  \restoregeometry
+\end{titlepage}
+
+% ---------------------------------------------------------------- liminaires
+\pagenumbering{roman}
+
+\chapter*{Remerciements}
+\addcontentsline{toc}{chapter}{Remerciements}
+
+Nous remercions M. Ali IDMANSOUR, qui a encadré ce mini-projet et dont les remarques ont orienté nos choix tout au long du développement. Nous remercions aussi l'équipe pédagogique de l'EMSI (École Marocaine des Sciences de l'Ingénieur) pour le cadre de travail, ainsi que les camarades qui ont joué le rôle d'utilisateurs lors des essais du site et du back-office.
+
+\chapter*{Résumé}
+\addcontentsline{toc}{chapter}{Résumé}
+
+Ce rapport présente \textbf{Dar Atlas}, une application de réservation pour une maison d'hôtes fictive de dix-sept chambres située dans la médina de Marrakech. La solution, écrite en C\# sur .NET~8, comprend trois projets : une bibliothèque commune (\emph{DarAtlas.Core}) qui porte le modèle de données Entity Framework Core et les services métier, un back-office de bureau en WPF (\emph{DarAtlas.Admin}) destiné au personnel, et un site client en ASP.NET Core MVC (\emph{DarAtlas.Web}). Les deux applications partagent une même base SQLite, créée et remplie automatiquement au premier lancement avec six mois d'activité simulée.
+
+Le back-office couvre la gestion des employés et de leurs rôles, des clients, des types de chambres avec leurs photos et leurs tarifs saisonniers, des chambres, de la disponibilité (planning sur quatorze jours et fermetures), des réservations de bout en bout (création, arrivée, départ, annulation), des paiements, des alertes, de l'import et de l'export Excel/CSV, ainsi qu'un tableau de bord. Le site client permet de créer un compte, de rechercher une chambre selon les dates et le nombre de voyageurs, de réserver en ligne et de recevoir par email un bon de réservation PDF muni d'un QR code. L'application journalise son activité avec Serilog et envoie ses emails de façon asynchrone avec MailKit.
+
+Le rapport décrit l'analyse des besoins, la conception (architecture, modèle de données, cycle de vie d'une réservation, algorithmes de disponibilité et de tarification), les choix techniques, la réalisation, la stratégie de validation, puis les limites constatées et les pistes d'amélioration.
+
+\textbf{Mots-clés :} .NET 8, C\#, WPF, ASP.NET Core MVC, Entity Framework Core, SQLite, réservation hôtelière, QuestPDF, QR code, MailKit, Serilog.
+
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+
+This report presents \textbf{Dar Atlas}, a booking application for a fictional seventeen-room guesthouse in the Marrakech medina. Written in C\# on .NET~8, the solution has three projects: a shared class library holding the Entity Framework Core model and business services, a WPF desktop back-office for staff, and an ASP.NET Core MVC website for guests. Both front ends share one SQLite database that is created and seeded with six months of activity on first launch. Staff can manage employees and roles, guests, room types with photos and seasonal rates, rooms and closures, the full reservation life cycle, payments, alerts, Excel/CSV import and export, and a daily dashboard. Guests can register, search availability by dates and party size, book online and receive a PDF voucher with a QR code by email. The report covers requirements, design, technical choices, implementation, validation, limitations and future work.
+
+\textbf{Keywords:} .NET 8, WPF, ASP.NET Core MVC, Entity Framework Core, SQLite, hotel booking.
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\chapter*{Liste des abréviations}
+\addcontentsline{toc}{chapter}{Liste des abréviations}
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\toprule
+\textbf{Sigle} & \textbf{Signification} \\
+\midrule
+API & Application Programming Interface \\
+CRUD & Create, Read, Update, Delete (opérations de base sur les données) \\
+CSV & Comma-Separated Values (ici avec le point-virgule comme séparateur) \\
+EF Core & Entity Framework Core, l'ORM de Microsoft \\
+FO / BO & Front-office (site client) / Back-office (application du personnel) \\
+HTML & HyperText Markup Language \\
+MAD & Dirham marocain \\
+MIME & Multipurpose Internet Mail Extensions \\
+MVC & Modèle, Vue, Contrôleur \\
+ORM & Object-Relational Mapping \\
+PBKDF2 & Password-Based Key Derivation Function 2 \\
+PDF & Portable Document Format \\
+QR & Quick Response (code-barres à deux dimensions) \\
+SMTP & Simple Mail Transfer Protocol \\
+SQL & Structured Query Language \\
+UML & Unified Modeling Language \\
+WPF & Windows Presentation Foundation \\
+XAML & eXtensible Application Markup Language \\
+\bottomrule
+\end{tabularx}
+
+\cleardoublepage
+\pagenumbering{arabic}
+% =====================================================================
+\chapter*{Introduction générale}
+\addcontentsline{toc}{chapter}{Introduction générale}
+\markboth{Introduction générale}{}
+
+Dans une petite structure hôtelière, la réservation reste souvent gérée avec un cahier, un tableur partagé et une messagerie. Cette organisation fonctionne tant que le volume est faible, mais elle montre vite ses limites : double réservation d'une même chambre, oubli d'un acompte, client attendu dont personne ne sait s'il est arrivé, tarifs de haute saison appliqués à la main, absence de vision d'ensemble pour la direction. Pour le client, l'expérience n'est pas meilleure : il faut écrire, attendre une réponse, puis recevoir une confirmation dont le format varie d'une fois à l'autre.
+
+Le mini-projet du module de programmation .NET demande de répondre à ce problème par une application complète, composée d'un \textbf{back-office de bureau} en WPF pour le personnel et d'un \textbf{front-office web} en ASP.NET Core MVC pour la clientèle, reposant sur une base de données commune. Le cahier des charges impose un ensemble de fonctions (gestion des employés, des clients, des chambres, des disponibilités, des réservations et des paiements, alertes, import et export Excel ou CSV, QR code, bon de réservation PDF, notification par email, tableau de bord) et de contraintes techniques (Entity Framework, authentification, recherche, filtre, tri et pagination, envoi d'emails asynchrone, journalisation dans des fichiers, dépôt sur GitHub).
+
+Pour donner un cadre concret à ces exigences, nous avons imaginé \textbf{Dar Atlas}, une maison d'hôtes de dix-sept chambres dans la médina de Marrakech. Ce choix n'est pas qu'un décor : il fixe des règles métier précises (quatre catégories de chambres, une capacité par catégorie, des saisons tarifaires, des chambres qui ferment pour travaux, des arrivées à partir de 14\,h et des départs avant midi) qui obligent l'application à traiter des cas réels plutôt que des formulaires génériques.
+
+\section*{Objectifs}
+\begin{itemize}
+  \item Fournir au personnel un outil de travail quotidien : savoir en un coup d'œil qui arrive, qui part, ce qui reste à encaisser et quelles chambres sont prêtes.
+  \item Garantir qu'une chambre ne peut pas être vendue deux fois sur la même nuit, que la réservation vienne du comptoir ou du site.
+  \item Calculer automatiquement le prix d'un séjour, nuit par nuit, en tenant compte des tarifs saisonniers.
+  \item Permettre au client de réserver seul, de retrouver ses séjours et de présenter à l'arrivée un bon PDF lisible par la réception grâce à un QR code.
+  \item Respecter les spécifications techniques du module avec une architecture simple à installer : aucun serveur de base de données à déployer, données de démonstration générées au premier lancement.
+\end{itemize}
+
+\section*{Organisation du rapport}
+Le \textbf{chapitre~1} présente le contexte du projet et l'analyse des besoins, sous forme d'acteurs, de cas d'utilisation et de règles de gestion. Le \textbf{chapitre~2} expose la conception : architecture en trois projets, modèle de données, cycle de vie d'une réservation et algorithmes centraux. Le \textbf{chapitre~3} justifie les choix technologiques. Le \textbf{chapitre~4} détaille la réalisation, d'abord la bibliothèque commune, puis le site client et le back-office. Le \textbf{chapitre~5} décrit la validation, le \textbf{chapitre~6} fait le bilan des limites et des perspectives.
+
+% =====================================================================
+\chapter{Contexte et analyse des besoins}
+
+\section{Présentation de l'établissement fictif}
+
+Dar Atlas est une maison d'hôtes installée dans un riad de la médina de Marrakech, au 14 Derb Sidi Bouloukat. Le riad s'organise autour d'un patio planté d'orangers ; ses dix-sept chambres se répartissent sur trois niveaux. Comme beaucoup de riads, il n'est accessible qu'à pied : un porteur vient chercher les clients au parking de la place des Ferblantiers, ce que l'application rappelle dans l'email de confirmation et sur le bon de réservation. Les arrivées se font à partir de 14\,h, les départs avant 12\,h.
+
+L'offre comprend quatre catégories de chambres, décrites dans le tableau~\ref{tab:types}. Chaque catégorie a un prix de base par nuit, une capacité maximale et une liste d'équipements. Les photos d'illustration de la figure~\ref{fig:photos} sont celles fournies avec les données de démonstration.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Catégories de chambres de Dar Atlas (données de démonstration)}\label{tab:types}
+\begin{tabularx}{\textwidth}{@{}l c c c r X@{}}
+\toprule
+\textbf{Type} & \textbf{Étage} & \textbf{Nb} & \textbf{Capacité} & \textbf{Prix de base} & \textbf{Particularités} \\
+\midrule
+Chambre Patio & 1 & 6 & 2 & 850\MAD & 18\,m², lit 160, ouvre sur le patio \\
+Chambre Jardin & 2 & 5 & 2 & 1\,050\MAD & 22\,m², deux lits 90 ou lit 180, baignoire \\
+Suite Atlas & 2 et 3 & 4 & 3 & 1\,650\MAD & 34\,m², salon séparé, cheminée \\
+Suite Terrasse & 3 & 2 & 4 & 2\,200\MAD & 45\,m², terrasse privée, deux chambres \\
+\midrule
+\textbf{Total} & & \textbf{17} & & & \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tabular}{@{}c@{\hspace{6pt}}c@{}}
+\includegraphics[width=0.48\textwidth]{images/patio-1.jpg} & \includegraphics[width=0.48\textwidth]{images/jardin-1.jpg}\\[-2pt]
+{\sffamily\footnotesize Chambre Patio} & {\sffamily\footnotesize Chambre Jardin}\\[4pt]
+\includegraphics[width=0.48\textwidth]{images/atlas-1.jpg} & \includegraphics[width=0.48\textwidth]{images/terrasse-1.jpg}\\[-2pt]
+{\sffamily\footnotesize Suite Atlas} & {\sffamily\footnotesize Suite Terrasse}
+\end{tabular}
+\caption{Illustrations des quatre types de chambres livrées avec les données de démonstration}\label{fig:photos}
+\end{figure}
+
+Trois saisons tarifaires s'appliquent à chaque type : les fêtes de fin d'année (du 20 décembre au 4 janvier, +30\,\%), le printemps (du 15 mars au 15 mai, +15\,\%) et l'été, période creuse à Marrakech en raison de la chaleur (juillet et août, $-15$\,\%). Les prix saisonniers sont arrondis à la dizaine de dirhams (tableau~\ref{tab:saisons}).
+
+\begin{table}[htbp]
+\centering\small
+\caption{Tarifs saisonniers générés pour chaque type (en MAD par nuit)}\label{tab:saisons}
+\begin{tabular}{@{}l r r r r@{}}
+\toprule
+\textbf{Type} & \textbf{Base} & \textbf{Fêtes (×1,30)} & \textbf{Printemps (×1,15)} & \textbf{Été (×0,85)} \\
+\midrule
+Chambre Patio & 850 & 1\,100 & 980 & 720 \\
+Chambre Jardin & 1\,050 & 1\,360 & 1\,210 & 890 \\
+Suite Atlas & 1\,650 & 2\,140 & 1\,900 & 1\,400 \\
+Suite Terrasse & 2\,200 & 2\,860 & 2\,530 & 1\,870 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{note}[Arrondi bancaire.]
+Le calcul \code{Math.Round(BasePrice * 1.30m / 10) * 10} utilise l'arrondi par défaut de .NET, dit \enquote{au pair le plus proche}. Ainsi 850~×~1,30 = 1\,105 donne 110,5 dizaines, arrondi à 110, soit 1\,100\MAD et non 1\,110\MAD. De même la Suite Atlas passe à 2\,140\MAD et non 2\,150\MAD. Ce détail ne pose aucun problème fonctionnel, mais il explique les valeurs du tableau.
+\end{note}
+
+\section{Étude de l'existant et problématique}
+
+Sans outil dédié, l'activité d'un riad de cette taille repose sur trois supports : un planning papier ou un tableur pour savoir quelle chambre est occupée, une messagerie pour échanger avec les clients, et une caisse pour les encaissements. Ces supports ne communiquent pas entre eux. Les problèmes qui en découlent sont connus de la profession :
+
+\begin{itemize}
+  \item \textbf{surréservation} : deux personnes promettent la même chambre pour la même nuit, l'une au téléphone, l'autre par email ;
+  \item \textbf{erreurs de prix} : le tarif de haute saison est oublié pour une nuit à cheval sur deux périodes ;
+  \item \textbf{suivi des paiements} : on ne sait plus si l'acompte a été versé, ni ce qu'il reste à encaisser au départ ;
+  \item \textbf{absence d'alerte} : un client attendu la veille n'est jamais arrivé (\emph{no-show}) et personne ne l'a remarqué, une chambre en travaux reste vendue ;
+  \item \textbf{pilotage} : la direction ne dispose ni du taux d'occupation, ni du chiffre d'affaires du mois sans reconstituer les chiffres à la main.
+\end{itemize}
+
+La problématique du projet se formule donc ainsi : \emph{comment offrir, avec une seule base de données, un outil de gestion fiable au personnel et un canal de réservation autonome aux clients, tout en garantissant la cohérence des disponibilités et des montants ?}
+
+\section{Acteurs du système}
+
+Cinq acteurs humains interagissent avec Dar Atlas, auxquels s'ajoute un acteur technique, le serveur de messagerie (tableau~\ref{tab:acteurs}). Les rôles du personnel sont cumulatifs : la direction peut tout ce que peut la réception, l'administrateur peut tout ce que peut la direction.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Acteurs et droits}\label{tab:acteurs}
+\begin{tabularx}{\textwidth}{@{}l l X@{}}
+\toprule
+\textbf{Acteur} & \textbf{Application} & \textbf{Rôle et droits} \\
+\midrule
+Visiteur & Site web & Consulte les chambres, les prix et la disponibilité, peut créer un compte. \\
+Client inscrit & Site web & Réserve en ligne, consulte ses séjours, télécharge son bon PDF, annule avant le jour d'arrivée. \\
+Réception & Back-office & Rôle \code{Reception}. Toutes les opérations courantes : réservations, arrivées, départs, encaissements, clients, chambres, types et tarifs, planning, alertes, import/export, emails. \\
+Direction & Back-office & Rôle \code{Manager}. En plus de la réception : suppression d'un paiement saisi par erreur. \\
+Administrateur & Back-office & Rôle \code{Admin}. En plus de la direction : menu \emph{Équipe} (création, modification, désactivation et suppression des comptes du personnel). \\
+Serveur SMTP & Externe & Reçoit les emails sortants lorsqu'il est configuré ; sinon les emails sont déposés dans un dossier local. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Besoins fonctionnels}
+
+\subsection{Back-office}
+
+Le back-office est l'outil de travail du personnel. Les besoins exprimés par le cahier des charges ont été détaillés comme suit.
+
+\begin{description}[style=nextline, leftmargin=1.2em, font=\sffamily\bfseries\color{ink}]
+  \item[BF1. Authentification et rôles] Connexion par identifiant et mot de passe ; trois rôles ; un compte désactivé ne peut plus se connecter ; la date de dernière connexion est enregistrée.
+  \item[BF2. Gestion des employés] Réservée à l'administrateur : créer, modifier, désactiver, supprimer. Un administrateur ne peut ni se désactiver ni se supprimer lui-même, et il doit toujours rester au moins un administrateur actif.
+  \item[BF3. Gestion des clients] Fiche client (identité, email unique, téléphone, pays, pièce d'identité, notes). Un client qui a un historique de réservations ne peut pas être supprimé.
+  \item[BF4. Types, photos et tarifs] Pour chaque type : description, capacité, couchage, surface, prix de base, équipements, photos (dont une de couverture) et périodes tarifaires.
+  \item[BF5. Chambres] Numéro unique, étage, type, état (\emph{Prête}, \emph{À nettoyer}, \emph{Hors service}) et notes. Une chambre avec historique ne se supprime pas : on la passe hors service.
+  \item[BF6. Disponibilité] Planning de quatorze jours chambre par chambre ; fermetures temporaires d'une chambre sur une période.
+  \item[BF7. Réservations] Création au comptoir avec choix du client, des dates, du type, d'une chambre libre et calcul du prix ; modification ; enregistrement de l'arrivée et du départ ; annulation ; recherche, filtres, tri et pagination.
+  \item[BF8. Paiements] Encaissement en espèces, par carte ou par virement, avec référence ; liste filtrable ; suppression réservée à la direction.
+  \item[BF9. Documents] Génération d'un QR code et d'un bon de réservation PDF.
+  \item[BF10. Emails] Confirmation (avec le bon en pièce jointe), annulation, email de test ; historique des envois.
+  \item[BF11. Alertes] Liste des situations à traiter, avec un compteur visible en permanence dans le menu.
+  \item[BF12. Import / export] Export Excel ou CSV des clients, réservations, paiements et chambres ; import des clients et des chambres ; modèles de fichiers.
+  \item[BF13. Tableau de bord] Occupation du soir, arrivées et départs du jour, encaissements du mois, soldes en cours, graphiques.
+\end{description}
+
+\subsection{Front-office}
+
+\begin{description}[style=nextline, leftmargin=1.2em, font=\sffamily\bfseries\color{ink}]
+  \item[FF1. Catalogue et recherche] Page d'accueil et liste des chambres ; recherche par dates d'arrivée et de départ, nombre d'adultes et d'enfants ; affichage du nombre de chambres libres et du prix total.
+  \item[FF2. Détail d'une chambre] Description, équipements, photos, prix nuit par nuit pour les dates choisies.
+  \item[FF3. Compte client] Inscription, connexion, déconnexion. Un client déjà connu du comptoir garde son historique lorsqu'il crée son compte avec le même email.
+  \item[FF4. Réservation en ligne] Choix du type et des dates, récapitulatif, demandes particulières, confirmation immédiate, email avec bon PDF.
+  \item[FF5. Mes séjours] Liste personnelle avec recherche, filtre (à venir, passés, annulés), tri et pagination ; détail, bon PDF, QR code ; annulation en ligne tant que le jour d'arrivée n'est pas atteint.
+\end{description}
+
+Les figures~\ref{fig:uc-bo} et \ref{fig:uc-fo} résument ces besoins sous forme de diagrammes de cas d'utilisation.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{\input{figures/usecase_bo}}
+\caption{Diagramme de cas d'utilisation du back-office}\label{fig:uc-bo}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{\input{figures/usecase_fo}}
+\caption{Diagramme de cas d'utilisation du front-office}\label{fig:uc-fo}
+\end{figure}
+
+\section{Besoins non fonctionnels}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Exigences non fonctionnelles et réponse apportée}\label{tab:bnf}
+\begin{tabularx}{\textwidth}{@{}l X X@{}}
+\toprule
+\textbf{Exigence} & \textbf{Formulation} & \textbf{Réponse dans la solution} \\
+\midrule
+Cohérence & Une chambre n'est jamais vendue deux fois sur la même nuit. & Contrôle de disponibilité centralisé (\code{Availability}) utilisé par le site et le back-office, revérifié à l'enregistrement. \\
+Sécurité & Les mots de passe ne sont jamais stockés en clair. & Hachage PBKDF2-SHA256, 100\,000 itérations, sel aléatoire de 16 octets, comparaison en temps constant. \\
+Simplicité d'installation & Aucun serveur à installer pour évaluer le projet. & SQLite (un seul fichier) ; base créée et remplie au premier lancement. \\
+Traçabilité & Les actions importantes laissent une trace. & Serilog, un fichier par jour et par application ; table \code{EmailLogs} ; champs \code{CreatedBy} et \code{ReceivedBy}. \\
+Réactivité & L'envoi d'un email ne bloque pas l'interface. & \code{async/await} avec MailKit ; dans le back-office l'envoi part en arrière-plan et son résultat s'affiche dans la barre d'état. \\
+Ergonomie & Interface en français, montants et dates au format local. & Culture \code{fr-FR} forcée dans les deux applications ; classe \code{Labels} pour les libellés et les formats. \\
+Robustesse & Une erreur inattendue ne ferme pas l'application. & Gestionnaire global d'exceptions (WPF) et page d'erreur (web), toutes deux journalisées. \\
+Maintenabilité & Pas de duplication de la logique métier. & Bibliothèque \emph{DarAtlas.Core} référencée par les deux applications. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Règles de gestion}
+
+Les règles suivantes, déduites du métier, sont toutes appliquées par le code :
+
+\begin{enumerate}[label=\textbf{RG\arabic*.}, leftmargin=3.2em]
+  \item Un séjour se compte en nuits : la nuit du jour de départ n'est pas facturée.
+  \item La date de départ est strictement postérieure à la date d'arrivée.
+  \item Une réservation en ligne ne peut pas commencer dans le passé et ne peut pas dépasser 30 nuits.
+  \item Il faut au moins un adulte ; le nombre total de voyageurs ne dépasse pas la capacité du type.
+  \item Une chambre est indisponible pour une nuit si elle est hors service, si une fermeture couvre cette nuit, ou si une réservation qui n'est ni annulée ni terminée la recouvre.
+  \item Le prix d'une nuit est celui de la période tarifaire qui la couvre ; si plusieurs périodes se chevauchent, la plus courte l'emporte ; sans période, le prix de base s'applique.
+  \item Le montant d'une réservation est figé à sa création ; il n'est recalculé que si les dates ou la chambre changent.
+  \item Le solde d'une réservation est la différence entre son montant et la somme de ses paiements.
+  \item Seule une réservation \emph{En attente} ou \emph{Confirmée} peut recevoir une arrivée ou être annulée ; seule une réservation \emph{En séjour} peut recevoir un départ.
+  \item Au départ d'un client, la chambre passe à l'état \emph{À nettoyer}.
+  \item Chaque réservation a une référence unique de la forme \code{DAaamm-XXXXX} (cinq caractères sans 0, O, 1, I ni L, pour éviter les confusions à la lecture).
+  \item Un client, une chambre ou un type de chambre qui a un historique ne peut pas être supprimé.
+\end{enumerate}
+
+% =====================================================================
+\chapter{Conception}
+
+\section{Architecture générale}
+
+La solution \code{DarAtlas.sln} contient trois projets. Le choix structurant est de placer \emph{toute} la logique métier dans une bibliothèque de classes partagée, et de réduire les deux applications à des couches de présentation (figure~\ref{fig:archi}).
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.96\textwidth}{!}{\input{figures/architecture}}
+\caption{Architecture de la solution : deux applications, une bibliothèque commune, une base partagée}\label{fig:archi}
+\end{figure}
+
+\begin{description}[style=nextline, leftmargin=1.2em, font=\sffamily\bfseries\color{ink}]
+  \item[DarAtlas.Core] Bibliothèque .NET~8 sans interface. Elle contient les entités, le contexte Entity Framework (\code{AppDbContext}), l'initialisation de la base, et les services : tarification, disponibilité, réservation, sécurité des mots de passe, pagination, alertes, documents (PDF et QR), emails, import et export. Elle centralise aussi les chemins de données (\code{AppPaths}) et les libellés français (\code{Labels}).
+  \item[DarAtlas.Web] Application ASP.NET Core MVC. Elle ne contient que des contrôleurs, des modèles de vue, des vues Razor, une feuille de style et quelques lignes de JavaScript. Elle s'appuie sur l'injection de dépendances d'ASP.NET Core pour obtenir le \code{AppDbContext} et l'\code{EmailService}.
+  \item[DarAtlas.Admin] Application WPF pour Windows. Elle est organisée en pages (un écran par entrée du menu), en boîtes de dialogue d'édition, en contrôles réutilisables (graphique en barres, pagination) et en une couche \code{Infrastructure} qui regroupe la session, les actions sur les réservations et les utilitaires d'interface.
+\end{description}
+
+\subsection{Une base de données partagée sans configuration}
+
+Les deux applications doivent travailler sur les mêmes données. Plutôt que d'exiger un serveur, la classe statique \code{AppPaths} résout un dossier de données unique, \code{\%LOCALAPPDATA\%\textbackslash DarAtlas}, que la variable d'environnement \code{DARATLAS\_DATA} permet de remplacer. Le site et le back-office lancés sur le même poste trouvent donc automatiquement le même fichier \code{daratlas.db}, le même dossier de photos, le même dossier de journaux et la même boîte d'envoi locale.
+
+Les photos des chambres ajoutées depuis le back-office sont copiées dans \code{images\textbackslash}. Le site les sert ensuite par la route \code{/media/\{fichier\}} (contrôleur \code{MediaController}), qui ne retient que le nom du fichier (\code{Path.GetFileName}) afin d'empêcher toute remontée dans l'arborescence.
+
+\subsection{Séparation des responsabilités}
+
+Dans les deux applications, l'interface ne calcule rien elle-même : elle appelle les services de \emph{Core}. Le tableau~\ref{tab:services} montre quels services sont utilisés par quelle application. Cette discipline garantit par exemple que le prix affiché sur le site, le prix calculé dans la fiche de réservation du back-office et le détail imprimé sur le bon PDF sont produits par la même méthode \code{Pricing.Breakdown}.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Services de la bibliothèque commune et leurs utilisateurs}\label{tab:services}
+\begin{tabularx}{\textwidth}{@{}l X c c@{}}
+\toprule
+\textbf{Service} & \textbf{Responsabilité} & \textbf{Web} & \textbf{Admin} \\
+\midrule
+\code{Pricing} & Prix d'une nuit, détail et total d'un séjour & \oui & \oui \\
+\code{Availability} & Chambres libres sur un intervalle, test d'une chambre & \oui & \oui \\
+\code{BookingService} & Validation d'un séjour, référence unique, réservation en ligne, chargement complet & \oui & \oui \\
+\code{PasswordHasher} & Hachage et vérification PBKDF2 & \oui & \oui \\
+\code{Paging} & Découpage en pages, tri par nom de propriété & \oui & \oui \\
+\code{AlertService} & Calcul des alertes du jour & & \oui \\
+\code{QrCodes}, \code{Voucher} & QR code PNG, bon de réservation PDF & \oui & \oui \\
+\code{EmailService}, \code{Notifications} & Envoi asynchrone, modèles d'emails & \oui & \oui \\
+\code{DataExchange} & Export et import Excel / CSV & & \oui \\
+\code{DbInitializer} & Création de la base et données de démonstration & \oui & \oui \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Modèle de données}
+
+\subsection{Diagramme de classes}
+
+Le modèle comporte dix entités (figure~\ref{fig:classes}). Le cœur en est la chaîne \code{Client}~–~\code{Reservation}~–~\code{Room}~–~\code{RoomType}. Un type de chambre possède ses images et ses tarifs saisonniers ; une chambre possède ses périodes de fermeture ; une réservation possède ses paiements. Les employés et le journal des emails sont indépendants.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{\input{figures/classes}}
+\caption{Diagramme de classes des entités (\code{Entities.cs})}\label{fig:classes}
+\end{figure}
+
+\subsection{Énumérations}
+
+Cinq énumérations typent les états et les catégories. Elles sont stockées sous forme d'entiers dans SQLite et traduites en français par des méthodes d'extension de la classe \code{Labels} (tableau~\ref{tab:enums}).
+
+\begin{table}[htbp]
+\centering\small
+\caption{Énumérations et libellés affichés}\label{tab:enums}
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\toprule
+\textbf{Énumération} & \textbf{Valeurs (libellé affiché)} \\
+\midrule
+\code{ReservationStatus} & Pending (En attente), Confirmed (Confirmée), CheckedIn (En séjour), CheckedOut (Partie), Cancelled (Annulée) \\
+\code{ReservationSource} & Desk (Comptoir), Web (Site web), Phone (Téléphone) \\
+\code{RoomStatus} & Available (Prête), Cleaning (À nettoyer), OutOfService (Hors service) \\
+\code{PaymentMethod} & Cash (Espèces), Card (Carte bancaire), Transfer (Virement) \\
+\code{EmployeeRole} & Admin (Administrateur), Manager (Direction), Reception (Réception) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Propriétés calculées}
+
+Plusieurs informations ne sont pas stockées mais calculées à la demande, ce qui évite toute incohérence entre une valeur enregistrée et les données dont elle dépend : le nombre de nuits \code{Nights} (la nuit du jour de départ n'est pas comptée), le total déjà réglé \code{Paid}, le solde restant \code{Balance} et l'indicateur \code{IsOpen}, qui dit si la réservation est encore ouverte (statut \emph{En attente} ou \emph{Confirmée}).
+
+Le montant total (\code{TotalAmount}) fait exception : il est stocké, car un prix accepté par le client ne doit pas changer si la direction modifie ensuite ses tarifs (règle RG7).
+
+\subsection{Configuration Entity Framework}
+
+La configuration du modèle se fait dans \code{OnModelCreating}. Elle déclare les index uniques (identifiant d'employé, email de client, numéro de chambre, référence de réservation), un index composite sur \code{(RoomId, CheckIn, CheckOut)} qui accélère la recherche de chevauchements, et le comportement des suppressions : \emph{cascade} pour les données qui n'ont pas de sens seules (photos, tarifs, fermetures, paiements), \emph{restrict} pour les liens vers un client, une chambre ou un type, afin de protéger l'historique.
+
+SQLite n'a pas de type décimal natif. Une convention globale convertit donc toutes les propriétés \code{decimal} en \code{double} au stockage, ce qui permet les sommes et les tris directement en SQL.
+
+\section{Cycle de vie d'une réservation}
+
+Une réservation passe par cinq états (figure~\ref{fig:states}). Le site crée toujours des réservations \emph{Confirmées} ; au comptoir, le statut est choisi dans la fiche, \emph{Confirmée} par défaut. Les transitions courantes sont déclenchées par des boutons dédiés (\emph{Arrivée}, \emph{Départ}, \emph{Annuler}) qui vérifient l'état de départ avant d'agir.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{\input{figures/states}}
+\caption{Diagramme d'états d'une réservation}\label{fig:states}
+\end{figure}
+
+\section{Dynamique : la réservation en ligne}
+
+Le diagramme de séquence de la figure~\ref{fig:seq} détaille le scénario principal du front-office. Toute la logique se trouve dans \code{BookingService.BookOnline} ; le contrôleur se contente de transmettre le formulaire, de charger la réservation complète et de déclencher l'envoi de l'email. Si l'une des vérifications échoue (dates invalides, capacité dépassée, plus aucune chambre libre), le service lève une \code{BookingException} : le contrôleur redirige alors vers le formulaire en conservant la saisie et en affichant le message d'erreur.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{\input{figures/seq_online}}
+\caption{Diagramme de séquence de la réservation en ligne}\label{fig:seq}
+\end{figure}
+
+\section{Algorithmes centraux}
+
+\subsection{Calcul de disponibilité}
+
+Une chambre est libre pour le séjour $[a, d)$ (arrivée $a$ incluse, départ $d$ exclu) si aucune réservation active ne la recouvre et si aucune fermeture ne la concerne. Deux intervalles semi-ouverts $[a, d)$ et $[a', d')$ se chevauchent si et seulement si
+\[
+  a' < d \quad\text{et}\quad d' > a .
+\]
+Cette condition traite correctement le cas le plus fréquent dans un hôtel : le client qui part le matin libère la chambre pour celui qui arrive l'après-midi du même jour. Pour les fermetures, la date de fin désigne la dernière nuit fermée, donc incluse ; la condition devient $\textit{début} < d$ et $\textit{fin} \geq a$. La figure~\ref{fig:dispo} illustre les différents cas.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{\input{figures/availability}}
+\caption{Règle de chevauchement : quelles situations bloquent une chambre pour un séjour du 14 au 18}\label{fig:dispo}
+\end{figure}
+
+La méthode \code{FreeRooms} traduit cette règle en une requête LINQ qu'Entity Framework convertit en un seul ordre SQL avec deux sous-requêtes \code{NOT EXISTS}. Elle renvoie un \code{IQueryable} : l'appelant peut encore filtrer, trier, compter ou prendre la première chambre, et tout s'exécute côté base.
+
+Le paramètre \code{ignoreReservationId} sert lors de la modification d'une réservation existante : sans lui, la réservation se bloquerait elle-même et il serait impossible, par exemple, de prolonger un séjour d'une nuit dans la même chambre.
+
+\subsection{Tarification nuit par nuit}
+
+Le prix d'un séjour est la somme des prix de chacune de ses nuits. Pour chaque nuit, l'algorithme parcourt les périodes tarifaires du type, garde celles qui couvrent la date et retient la plus courte. Cette règle rend possible une politique de prix fine : on peut définir une période large \enquote{Printemps} et, à l'intérieur, une période courte \enquote{Week-end de Pâques} plus chère, sans que l'ordre de saisie ait d'importance.
+
+La figure~\ref{fig:prix} applique l'algorithme à un séjour qui commence avant les fêtes et se termine pendant : les deux premières nuits sont au prix de base, les deux suivantes au tarif de fin d'année.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.92\textwidth}{!}{\input{figures/pricing}}
+\caption{Exemple de calcul : Suite Atlas du vendredi 18 au mardi 22 décembre 2026}\label{fig:prix}
+\end{figure}
+
+La complexité est en $O(n \times p)$ pour $n$ nuits et $p$ périodes. Avec 30 nuits au maximum et quelques périodes par type, le coût est négligeable ; il n'a pas été utile d'indexer les périodes.
+
+\subsection{Référence de réservation}
+
+La référence doit être courte, lisible au téléphone et unique. Elle combine un préfixe \code{DA}, l'année et le mois de création, et cinq caractères tirés avec \code{RandomNumberGenerator} dans un alphabet de 31 symboles dont on a retiré ceux qui se confondent (0 et O, 1, I et L). Il existe $31^5 \approx 28{,}6$ millions de combinaisons par mois ; la boucle de tirage vérifie quand même l'absence de doublon en base avant de retenir une valeur.
+
+\subsection{Hachage des mots de passe}
+
+Les mots de passe des employés et des clients sont hachés avec PBKDF2 (HMAC-SHA256), 100\,000 itérations et un sel aléatoire de 16 octets. Le résultat est stocké sous la forme \code{itérations.sel.empreinte} : le nombre d'itérations voyage avec l'empreinte, ce qui permettra de l'augmenter plus tard sans invalider les comptes existants. La vérification utilise \code{CryptographicOperations.FixedTimeEquals}, qui compare en temps constant et ne laisse pas deviner, par la durée de la réponse, combien d'octets étaient corrects.
+
+Un client créé au comptoir n'a pas de mot de passe (\code{PasswordHash} nul) : \code{Verify} renvoie alors toujours faux. Lorsqu'il s'inscrit plus tard sur le site avec le même email, le contrôleur complète sa fiche existante au lieu d'en créer une seconde, et il retrouve tout son historique.
+
+% =====================================================================
+\chapter{Choix technologiques}
+
+\section{Plateforme et langages}
+
+Le module impose l'écosystème .NET. Nous avons retenu \textbf{.NET~8}, version à support long terme publiée en novembre 2023, pour les trois projets. Le langage est C\#~12, avec les types référence nullables activés (\code{<Nullable>enable</Nullable>}) : le compilateur signale les accès potentiels à une valeur nulle, ce qui a évité plusieurs erreurs lors du chargement de réservations dont le client ou la chambre n'étaient pas inclus.
+
+\section{Accès aux données : Entity Framework Core et SQLite}
+
+\textbf{Entity Framework Core~8} est l'ORM officiel de .NET. Il permet d'écrire les requêtes en LINQ, typées et vérifiées à la compilation, et de les faire traduire en SQL. Les avantages concrets dans ce projet sont :
+\begin{itemize}
+  \item la requête de disponibilité s'écrit en C\# lisible et s'exécute en un seul aller-retour vers la base ;
+  \item les chargements liés (\code{Include}, \code{ThenInclude}) ramènent en une fois la réservation, son client, sa chambre, son type, ses tarifs et ses paiements, nécessaires au bon PDF ;
+  \item \code{AsSplitQuery()} découpe ces chargements en plusieurs requêtes pour éviter l'explosion cartésienne lorsqu'une réservation a plusieurs paiements et un type plusieurs tarifs ;
+  \item \code{AsNoTracking()} est utilisé pour toutes les listes en lecture seule, ce qui allège le suivi des modifications.
+\end{itemize}
+
+\textbf{SQLite} a été préféré à SQL Server pour une raison pratique : l'évaluateur n'a rien à installer. La base est un simple fichier, créée par \code{Database.EnsureCreated()} au premier lancement. Le passage à SQL Server ne demanderait que de remplacer \code{UseSqlite} par \code{UseSqlServer} et de changer la chaîne de connexion, puisque aucune requête n'utilise de SQL spécifique.
+
+\section{Interfaces}
+
+\subsection{WPF pour le back-office}
+\textbf{Windows Presentation Foundation} est le cadre d'interface de bureau de .NET, imposé par le cahier des charges. Il décrit les écrans en XAML et la logique en C\#. Nous l'avons utilisé avec une approche \enquote{code-behind} assumée : chaque page charge ses données dans une méthode \code{Load()} et réagit aux événements de ses boutons. Ce choix, plus simple que le patron MVVM, est adapté à la taille du projet ; ses limites sont discutées au chapitre~\ref{chap:bilan}. Un dictionnaire de ressources \code{Theme.xaml} centralise les couleurs, polices et styles de contrôles, de sorte que le back-office partage l'identité visuelle du site.
+
+\subsection{ASP.NET Core MVC pour le front-office}
+\textbf{ASP.NET Core MVC} sépare clairement les contrôleurs (traitement des requêtes), les modèles de vue (données préparées pour l'affichage) et les vues Razor (HTML généré côté serveur). Les points exploités dans le projet sont le routage par attributs, qui permet des adresses en français (\code{/chambres}, \code{/compte/inscription}, \code{/reservations/\{id\}/bon.pdf}), la validation par annotations sur les modèles de vue, les jetons anti-falsification sur tous les formulaires \code{POST}, et l'authentification par cookie.
+
+\section{Bibliothèques tierces}
+
+Les paquets NuGet utilisés sont peu nombreux et chacun répond à une exigence précise du cahier des charges (tableau~\ref{tab:nuget}).
+
+\begin{table}[htbp]
+\centering\small
+\caption{Paquets NuGet utilisés}\label{tab:nuget}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{6.1cm} l l X@{}}
+\toprule
+\textbf{Paquet} & \textbf{Version} & \textbf{Projet} & \textbf{Usage} \\
+\midrule
+Microsoft.EntityFrameworkCore.Sqlite & 8.0.34 & Core & ORM et fournisseur SQLite \\
+QuestPDF & 2024.10.2 & Core & Bon de réservation PDF (licence Community) \\
+QRCoder & 1.6.0 & Core & QR code PNG, correction d'erreur niveau Q \\
+ClosedXML & 0.105.1 & Core & Lecture et écriture de classeurs Excel \\
+CsvHelper & 33.0.1 & Core & Lecture et écriture CSV \\
+MailKit & 4.18.2 & Core & Envoi SMTP asynchrone, messages MIME \\
+Microsoft.Bcl.Cryptography & 10.0.16 & Core & Version fixée d'une dépendance transitive de MimeKit (bulletin de sécurité) \\
+Serilog & 3.1.1 & Core & Journalisation structurée \\
+Serilog.AspNetCore & 8.0.2 & Web & Intégration au pipeline ASP.NET Core \\
+Serilog.Sinks.File & 5.0.0 & Web, Admin & Fichiers journaux quotidiens \\
+Microsoft.Extensions.Configuration.\allowbreak Json & 8.0.1 & Admin & Lecture de \code{appsettings.json} \\
+Microsoft.Extensions.Configuration.\allowbreak Binder & 8.0.2 & Admin & Liaison de la section \code{Smtp} \\
+Microsoft.Extensions.Configuration.\allowbreak EnvironmentVariables & 8.0.0 & Admin & Priorité aux variables \code{Smtp\_\_Password} sur le fichier \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{description}[style=nextline, leftmargin=1.2em, font=\sffamily\bfseries\color{ink}]
+  \item[QuestPDF] décrit un document par une API C\# fluide (lignes, colonnes, tableaux) au lieu de positionner chaque élément en coordonnées. Le bon de réservation tient en une centaine de lignes lisibles.
+  \item[QRCoder] produit directement un PNG à partir d'une chaîne, sans dépendance graphique propre à Windows, ce qui le rend utilisable aussi bien par le site que par le back-office.
+  \item[ClosedXML et CsvHelper] évitent de manipuler le format Open XML ou les règles d'échappement CSV à la main. ClosedXML gère les styles (en-tête en gras, première ligne figée, largeur des colonnes), CsvHelper la détection du séparateur à l'import.
+  \item[MailKit] est la bibliothèque recommandée par Microsoft en remplacement de \code{System.Net.Mail.SmtpClient}, marqué comme obsolète pour les nouveaux développements. Elle offre une API entièrement asynchrone.
+  \item[Serilog] écrit des journaux structurés : les valeurs passées en paramètres (\code{\{Reference\}}, \code{\{ClientId\}}) restent identifiables, et le puits fichier crée un fichier par jour en conservant les trente derniers.
+\end{description}
+
+\section{Outils de développement}
+
+Le développement s'est fait avec Visual Studio~2022 (charges de travail \enquote{Développement web ASP.NET} et \enquote{Développement .NET Desktop}) et la ligne de commande \code{dotnet}. Le code est versionné avec Git et publié sur GitHub ; le fichier \code{.gitignore} exclut les dossiers \code{bin/} et \code{obj/} ainsi que les fichiers propres à l'éditeur.
+
+% =====================================================================
+\chapter{Réalisation}
+
+Ce chapitre décrit ce qui a été construit, en partant de la bibliothèque commune puis en remontant vers les deux interfaces ; les figures sont des captures de l'application en fonctionnement.
+
+\section{Bibliothèque commune}
+
+\subsection{Création de la base et données de démonstration}
+
+Au démarrage, chaque application appelle \code{DbInitializer.Initialize}. La méthode crée les dossiers de données, crée la base si elle n'existe pas, puis vérifie s'il existe déjà des employés. Si la base est vide, elle génère un jeu de données réaliste. Le générateur aléatoire est initialisé avec une graine fixe (\code{new Random(1998)}), si bien que deux installations faites le même jour produisent les mêmes données, ce qui facilite les démonstrations et les comparaisons.
+
+Les données générées comprennent :
+\begin{itemize}
+  \item trois comptes du personnel, un par rôle (\code{admin}, \code{direction}, \code{reception}) ;
+  \item les quatre types de chambres avec leurs descriptions, leurs photos et neuf périodes tarifaires chacun (trois saisons sur l'année précédente, l'année en cours et l'année suivante) ;
+  \item les dix-sept chambres ;
+  \item quarante clients de quatorze pays, dont un seul possède un compte web (\code{sara.bennani@example.com}) ;
+  \item des réservations couvrant la période allant de 185 jours avant la date du jour à 50 jours après, avec des durées de séjour tirées selon une distribution réaliste (2 ou 3 nuits le plus souvent) et des suites un peu moins remplies que les chambres ;
+  \item des paiements cohérents avec les statuts : séjours passés soldés, acompte de 30\,\% pour une partie des séjours en cours et à venir.
+\end{itemize}
+
+Pour que le back-office ait du travail à montrer dès l'ouverture, le générateur laisse une partie des arrivées du jour non enregistrées, place une chambre du rez-de-chaussée hors service avec une fermeture de cinq jours pour une fuite dans la douche (et annule les réservations futures qui la concernaient), et passe à l'état \emph{À nettoyer} les chambres dont les clients sont partis le matin même.
+
+\subsection{Alertes}
+
+Les alertes ne sont pas stockées : \code{AlertService.Compute} les recalcule à partir des données chaque fois que l'écran ou le badge du menu est rafraîchi. Il n'y a donc jamais d'alerte périmée à acquitter. Le tableau~\ref{tab:alertes} liste les huit règles implémentées.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Règles de calcul des alertes}\label{tab:alertes}
+\begin{tabularx}{\textwidth}{@{}l X l@{}}
+\toprule
+\textbf{Alerte} & \textbf{Condition} & \textbf{Niveau} \\
+\midrule
+Arrivée non enregistrée & Réservation ouverte dont la date d'arrivée est passée (retard ou \emph{no-show}) & Urgent \\
+Départ dépassé & Client \emph{En séjour} dont la date de départ est passée & Urgent \\
+Chambre à remettre en état & Chambre non prête où un client est attendu aujourd'hui ou demain & Urgent \\
+Solde avant départ & Client \emph{En séjour} qui part aujourd'hui avec un solde positif & À traiter \\
+Réservation à confirmer & Réservation \emph{En attente} à venir & À traiter \\
+Aucun acompte & Réservation ouverte à venir (horizon de 3 jours) sans aucun paiement & À traiter \\
+Chambre non prête & Chambre \emph{À nettoyer} ou \emph{Hors service} sans client imminent & Info \\
+Arrivées du jour & Nombre d'arrivées prévues aujourd'hui & Info \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Le badge rouge du menu affiche le nombre d'alertes \emph{Urgent} et \emph{À traiter} (\code{CountImportant}). Chaque alerte liée à une réservation porte son identifiant, ce qui permet d'ouvrir directement la fiche depuis l'écran des alertes.
+
+\subsection{Bon de réservation et QR code}
+
+Le bon de réservation est un PDF au format A4 généré par \code{Voucher.Build}. Il reprend la charte du site (papier crème, encre presque noire, accent terre cuite) et contient, de haut en bas : l'en-tête de l'établissement avec le QR code, la référence en grand caractère et le statut, deux blocs \enquote{Client} et \enquote{Séjour}, les dates d'arrivée et de départ avec les horaires, le nombre de nuits, le tableau du prix nuit par nuit avec le total, le montant déjà réglé et le reste à payer, les demandes particulières éventuelles, et un encadré d'informations pratiques.
+
+Le QR code encode une chaîne autonome, lisible sans connexion réseau :
+\begin{lstlisting}[style=plain]
+DARATLAS|DA2612-K7MPQ|Sara Bennani|2026-12-18|2026-12-22|206
+\end{lstlisting}
+(référence d'exemple). Le niveau de correction d'erreur \emph{Q} permet de relire le code même si environ 25\,\% de sa surface est abîmée, ce qui est utile pour un bon imprimé et plié ou affiché sur un écran de téléphone fissuré.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=7cm]{captures/bon-1.png}
+\caption{Bon de réservation PDF avec QR code}
+\end{figure}
+
+\subsection{Envoi des emails}
+
+\code{EmailService.SendAsync} est le point d'entrée unique de tous les emails. Son fonctionnement (figure~\ref{fig:email}) a été pensé pour qu'un problème de messagerie n'empêche jamais une réservation d'aboutir : la méthode ne lève jamais d'exception, enregistre chaque tentative dans la table \code{EmailLogs} et renvoie simplement un booléen.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.82\textwidth}{!}{\input{figures/emailflow}}
+\caption{Diagramme d'activité de l'envoi d'un email}\label{fig:email}
+\end{figure}
+
+Lorsque la section \code{Smtp} des fichiers \code{appsettings.json} est vide (configuration livrée), le message est écrit au format \code{.eml} dans le dossier \code{outbox\textbackslash}. Ce mode permet de tester toute la chaîne (contenu HTML, pièce jointe PDF) sans compte de messagerie : un double clic sur le fichier l'ouvre dans Outlook ou Thunderbird. Pour un envoi réel, il suffit de renseigner l'hôte, le port, l'utilisateur et le mot de passe d'application.
+
+Quatre modèles d'emails sont définis dans la classe \code{Notifications} : confirmation de réservation (avec le bon PDF en pièce jointe), annulation, bienvenue après création de compte, et message de test. Chacun est produit en double version HTML et texte brut, et toutes les valeurs insérées dans le HTML sont échappées avec \code{WebUtility.HtmlEncode}, ce qui neutralise un nom de client ou une demande particulière contenant du balisage.
+
+\subsection{Import et export}
+
+La classe \code{DataExchange} représente un jeu de données par un objet neutre \code{DataSheet} (nom, en-têtes, lignes). Le même objet est écrit en Excel ou en CSV selon l'extension choisie par l'utilisateur, ce qui évite de dupliquer la logique d'extraction. Les exports disponibles sont les clients, les réservations (seize colonnes dont le total, le payé et le solde), les paiements et les chambres. Les fichiers CSV utilisent le point-virgule et un encodage UTF-8 avec marqueur d'ordre des octets, pour qu'Excel en version française les ouvre correctement avec les accents.
+
+L'import accepte les clients et les chambres. Il est tolérant sur la forme : les en-têtes sont reconnus sans tenir compte de la casse et sous plusieurs variantes (\enquote{Prénom} ou \enquote{Prenom}, \enquote{Email}, \enquote{E-mail} ou \enquote{Courriel}, \enquote{CIN} ou \enquote{Passeport}), le séparateur CSV est détecté automatiquement. Il est strict sur le fond : une ligne sans email valide ou sans nom est ignorée et signalée par son numéro. Pour les clients, l'email sert de clé : une ligne dont l'email existe déjà met à jour la fiche au lieu de créer un doublon. Le résultat est résumé à l'utilisateur sous la forme \enquote{$x$ ajout(s), $y$ mise(s) à jour, $z$ ligne(s) ignorée(s)}, suivi du détail des lignes rejetées. Des modèles de fichiers pré-remplis d'un exemple sont proposés au téléchargement.
+
+\subsection{Journalisation}
+
+Chaque application configure Serilog au démarrage avec un puits fichier quotidien (\code{web-AAAAMMJJ.log} et \code{admin-AAAAMMJJ.log}), conservé trente jours. Le site écrit aussi dans la console et journalise chaque requête HTTP (\code{UseSerilogRequestLogging}). Les événements journalisés sont choisis pour reconstituer l'activité : connexions réussies et échouées, création, modification et annulation de réservations, arrivées et départs, paiements, exports et imports, envois d'emails, erreurs non gérées. Chaque entrée est structurée : la référence de la réservation, l'identifiant du client ou le montant restent identifiables tels quels dans le fichier, et non noyés dans une phrase.
+
+\section{Front-office web}
+
+\subsection{Organisation et routes}
+
+Le site comprend cinq contrôleurs et huit vues (plus cinq vues partagées). Toutes les routes sont déclarées par attributs (tableau~\ref{tab:routes}). Le contrôleur \code{BookingController} porte l'attribut \code{[Authorize]} : toute tentative d'accès sans être connecté redirige vers \code{/compte/connexion} avec l'adresse de retour.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Routes du front-office}\label{tab:routes}
+\begin{tabularx}{\textwidth}{@{}l l X c@{}}
+\toprule
+\textbf{Méthode} & \textbf{Route} & \textbf{Action} & \textbf{Connexion} \\
+\midrule
+GET & \code{/} & Accueil, barre de recherche, présentation des types & \\
+GET & \code{/chambres} & Liste des types, disponibilité et prix si des dates sont fournies & \\
+GET & \code{/chambres/\{id\}} & Détail d'un type, prix nuit par nuit & \\
+GET, POST & \code{/compte/connexion} & Connexion & \\
+GET, POST & \code{/compte/inscription} & Création de compte & \\
+POST & \code{/compte/deconnexion} & Déconnexion & oui \\
+GET & \code{/reservations} & \enquote{Mes séjours} : recherche, filtre, tri, pagination & oui \\
+GET & \code{/reservations/nouvelle} & Récapitulatif avant réservation & oui \\
+POST & \code{/reservations/nouvelle} & Création de la réservation & oui \\
+GET & \code{/reservations/\{id\}} & Détail d'une réservation & oui \\
+GET & \code{/reservations/\{id\}/bon.pdf} & Téléchargement du bon & oui \\
+GET & \code{/reservations/\{id\}/qr.png} & Image du QR code & oui \\
+POST & \code{/reservations/\{id\}/annuler} & Annulation en ligne & oui \\
+GET & \code{/media/\{fichier\}} & Photos des chambres (cache d'une heure) & \\
+GET & \code{/erreur} & Page d'erreur (codes 404, 500\dots) & \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Identité visuelle}
+
+La feuille de style \code{site.css} (environ 240 lignes, sans framework) définit une identité inspirée des matériaux du riad : fond couleur papier (\code{\#F5F0E6}), texte encre (\code{\#201D18}), accent terre cuite (\code{\#9E3F24}), vert olive et ocre pour les états. Les titres utilisent une police à empattements, le texte courant une police sans empattements ; les séparations se font par de fins filets plutôt que par des cartes ombrées. Les mêmes couleurs sont reprises dans le thème WPF, dans le bon PDF et dans les emails, ce qui donne à l'ensemble une cohérence de marque.
+
+Un court script JavaScript maintient la date de départ après la date d'arrivée dans tous les formulaires de recherche : lorsque l'arrivée change, le départ minimum est fixé au lendemain et, si le départ saisi devient invalide, il est repoussé de trois nuits.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{captures/accueil.png}
+\caption{Page d'accueil du front-office}
+\end{figure}
+
+\subsection{Recherche et disponibilité}
+
+L'action \code{RoomsController.Index} reçoit les dates et le nombre de voyageurs. Les valeurs sont bornées (1 à 6 adultes, 0 à 4 enfants) et contrôlées : arrivée dans le passé, départ avant l'arrivée ou séjour de plus de 30 nuits produisent un message explicite. Pour chaque type, l'action compte les chambres libres avec \code{FreeRooms}, calcule le prix total avec \code{Pricing.Quote} et indique si le type peut accueillir le groupe. Les résultats sont ensuite triés : d'abord les types qui conviennent et ont de la place, puis par prix croissant. Un type complet ou trop petit reste affiché, mais il est présenté comme indisponible.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{captures/recherche.png}
+\caption{Résultats d'une recherche de disponibilité}
+\end{figure}
+
+\subsection{Réservation}
+
+La page \code{/reservations/nouvelle} affiche un récapitulatif complet avant tout engagement : photo du type, dates, voyageurs, détail du prix nuit par nuit, total, coordonnées du client connecté et zone de demandes particulières (500 caractères au maximum). Elle revérifie la validité du séjour et la disponibilité au moment de l'affichage, ce qui couvre le cas où le client a laissé la page de recherche ouverte longtemps.
+
+À la validation, le contrôleur appelle \code{BookOnline}, qui choisit la première chambre libre du type en privilégiant les étages bas puis les petits numéros, fixe le prix, enregistre la réservation et la journalise. Le contrôleur charge alors la réservation complète, envoie l'email de confirmation avec le bon PDF en pièce jointe (\code{await}), place un message de confirmation dans \code{TempData} et redirige vers la page de détail. Ce schéma \emph{Post/Redirect/Get} empêche qu'un rafraîchissement du navigateur ne crée une seconde réservation. Si \code{BookOnline} lève une \code{BookingException}, le contrôleur redirige vers le formulaire avec le message d'erreur, sans perdre la saisie.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{captures/reservation-detail.png}
+\caption{Détail d'une réservation côté client}
+\end{figure}
+
+\subsection{Espace \enquote{Mes séjours}}
+
+La liste personnelle répond à l'exigence de recherche, filtre, tri et pagination côté web. La recherche porte sur la référence et le nom du type ; le filtre propose \emph{à venir}, \emph{passés} et \emph{annulés} ; le tri offre cinq ordres (arrivée croissante ou décroissante, montant croissant ou décroissant, date de création) ; la pagination affiche six séjours par page. Tous ces paramètres passent dans l'adresse (\code{?q=\&statut=avenir\&tri=montant-desc\&page=2}), si bien qu'une vue filtrée peut être mise en favori ou partagée.
+
+\subsection{Sécurité du site}
+
+\begin{itemize}
+  \item \textbf{Isolation des données.} Chaque action sur une réservation passe par la méthode privée \code{Own(id)}, qui renvoie \code{null} si la réservation n'appartient pas au client connecté ; l'action répond alors 404. Un client ne peut donc ni voir, ni télécharger, ni annuler la réservation d'un autre en modifiant l'identifiant dans l'adresse.
+  \item \textbf{Falsification de requêtes.} Toutes les actions \code{POST} portent \code{[ValidateAntiForgeryToken]}.
+  \item \textbf{Redirection ouverte.} Après connexion, l'adresse de retour n'est suivie que si \code{Url.IsLocalUrl} la reconnaît comme locale.
+  \item \textbf{Cookie d'authentification.} Nom dédié (\code{daratlas.auth}), durée de 14 jours avec renouvellement glissant ; l'identité contient l'identifiant, le prénom et l'email du client.
+  \item \textbf{Validation des saisies.} Les modèles de vue portent des annotations (\code{[Required]}, \code{[EmailAddress]}, \code{[Phone]}, \code{[MinLength(6)]}, \code{[Compare]}) avec des messages en français.
+  \item \textbf{Annulation en ligne encadrée.} Seule une réservation ouverte dont l'arrivée est postérieure à aujourd'hui peut être annulée par le client ; sinon, le site l'invite à appeler l'hôtel.
+\end{itemize}
+
+\section{Back-office WPF}
+
+\subsection{Connexion et fenêtre principale}
+
+L'application démarre sur une fenêtre de connexion. Elle vérifie l'identifiant et le mot de passe, refuse les comptes désactivés avec un message explicite, enregistre la date de dernière connexion et place l'employé dans la classe statique \code{Session}. La fenêtre principale présente ensuite un menu latéral à onze entrées, une zone de contenu et une barre d'état. L'entrée \emph{Équipe} n'est visible que pour un administrateur. La barre d'état affiche les messages de retour des actions (\enquote{14:32 · Email envoyé à \dots}) et le badge rouge des alertes se met à jour après chaque action qui peut les modifier.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=11cm]{captures/connexion.png}
+\caption{Connexion au back-office}
+\end{figure}
+
+\subsection{Tableau de bord}
+
+L'écran \emph{Aujourd'hui} est la page d'accueil du personnel. Il affiche quatre indicateurs, deux listes d'action et deux graphiques :
+
+\begin{itemize}
+  \item \textbf{Occupation ce soir} : nombre de chambres occupées la nuit en cours rapporté au nombre de chambres vendables (hors service exclues) ;
+  \item \textbf{Arrivées} et \textbf{départs du jour}, avec le nombre déjà traités, et pour chacun une liste avec un bouton \emph{Arrivée} ou \emph{Départ} ;
+  \item \textbf{Encaissé ce mois}, comparé à la même date du mois précédent ;
+  \item \textbf{Reste à encaisser} sur les séjours en cours ;
+  \item un graphique des encaissements des six derniers mois (en milliers de dirhams) et un graphique du taux d'occupation prévu sur les quatorze prochaines nuits.
+\end{itemize}
+
+Les graphiques sont dessinés par un contrôle maison, \code{BarChart}, qui hérite de \code{FrameworkElement} et trace directement ses barres, ses valeurs et ses étiquettes dans \code{OnRender}. Ce choix évite une bibliothèque de graphiques externe pour deux histogrammes simples.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{captures/dashboard.png}
+\caption{Tableau de bord du back-office}
+\end{figure}
+
+\subsection{Réservations}
+
+La liste des réservations combine une recherche libre (référence, nom, prénom, email du client ou numéro de chambre), deux filtres par liste déroulante (statut, origine), un filtre par période et une pagination. Un clic sur un en-tête de colonne trie \emph{toute} la liste et non seulement la page affichée : la classe \code{GridSort} intercepte l'événement \code{Sorting} de la \code{DataGrid}, met à jour l'état de tri (\code{ListState}) et recharge les données. La même mécanique sert à toutes les listes du back-office.
+
+La fiche de réservation (\code{ReservationDialog}) est la boîte de dialogue la plus riche. Elle propose la liste des clients avec un bouton de création rapide, les dates, le type souhaité, puis \emph{uniquement les chambres libres} pour ces dates, rafraîchies à chaque changement. Le prix est recalculé en direct ; si le séjour traverse plusieurs saisons, la fiche indique la fourchette de tarifs. À l'enregistrement, la disponibilité de la chambre est vérifiée une seconde fois, au cas où un collègue ou un client du site l'aurait prise entre-temps. Pour une nouvelle réservation, l'application propose ensuite d'envoyer la confirmation avec le bon PDF.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=9.5cm]{captures/fiche-reservation.png}
+\caption{Fiche de création ou de modification d'une réservation}
+\end{figure}
+
+Les actions d'arrivée, de départ, d'annulation, d'encaissement, de bon PDF, de QR code et d'envoi de confirmation sont regroupées dans la classe statique \code{ReservationActions}, appelée depuis le tableau de bord, la liste des réservations et le planning. Chaque action contrôle ses préconditions et demande confirmation dans les cas inhabituels : arrivée avant la date prévue, client installé dans une chambre non prête, départ avec un solde non réglé. Un départ n'est possible que depuis le statut \emph{En séjour} ; il passe la chambre à l'état \emph{À nettoyer}.
+
+\subsection{Planning et fermetures}
+
+Le planning présente une grille de quatorze jours (lignes : chambres, colonnes : nuits). Chaque séjour y apparaît comme un bloc coloré selon son statut, portant le nom du client et une info-bulle (référence, dates, nombre de nuits, statut). Les fermetures apparaissent en gris avec leur motif, les week-ends sont légèrement teintés et la colonne du jour est soulignée. Un double clic sur une case vide ouvre une nouvelle réservation pré-remplie avec la chambre et la date ; un double clic sur un bloc ouvre la réservation. Des boutons permettent d'avancer ou de reculer d'une semaine, et un résumé indique le nombre de chambres occupées et libres le soir même. Sous la grille, la liste des fermetures en cours permet d'en ajouter ou d'en supprimer.
+
+La grille est construite par programme à partir d'un \code{Grid} WPF : une colonne fixe pour les libellés, quatorze colonnes proportionnelles, et des \code{Border} placés avec \code{Grid.SetColumnSpan} pour les séjours de plusieurs nuits.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{captures/planning.png}
+\caption{Planning des chambres}
+\end{figure}
+
+\subsection{Autres écrans}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Écrans du back-office}\label{tab:ecrans}
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\toprule
+\textbf{Menu} & \textbf{Contenu et fonctions} \\
+\midrule
+Aujourd'hui & Tableau de bord décrit plus haut. \\
+Réservations & Liste avec recherche, filtres, tri et pagination ; création, modification, arrivée, départ, annulation, encaissement, bon PDF, QR code, envoi de confirmation. \\
+Planning & Grille de 14 jours, création par double clic, fermetures. \\
+Paiements & Liste filtrée par mode et par période (mois en cours par défaut), total de la sélection ; encaissement ; suppression réservée à la direction. \\
+Clients & Liste avec recherche, filtre par pays, tri et pagination ; fiche client ; suppression impossible s'il existe un historique. \\
+Chambres & Liste avec filtre par état et occupant du soir ; bouton pour remettre une chambre \emph{Prête} après le ménage ; fiche chambre ; suppression impossible s'il existe un historique. \\
+Types, photos et tarifs & Fiche en trois onglets : description, photos (ajout, retrait, choix de la couverture), périodes tarifaires. \\
+Alertes & Liste calculée par \code{AlertService}, ouverture directe de la réservation concernée. \\
+Emails envoyés & Historique de la table \code{EmailLogs} (destinataire, objet, statut, erreur), mode d'envoi courant, email de test, ouverture de la boîte d'envoi locale. \\
+Import / export & Choix du jeu de données et du format, export, import avec rapport, modèles, ouverture des dossiers de données et de journaux. \\
+Équipe & Administrateur seulement : comptes du personnel, rôle, activation. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tabular}{@{}c@{\hspace{6pt}}c@{}}
+\includegraphics[width=6.6cm]{captures/alertes.png} &
+\includegraphics[width=6.6cm]{captures/import-export.png}\\
+\end{tabular}
+\caption{Écrans des alertes et de l'import / export}\label{fig:cap-alertes}
+\end{figure}
+
+\subsection{Envoi asynchrone depuis le bureau}
+
+Dans le back-office, l'envoi d'un email ne doit pas figer la fenêtre pendant la connexion au serveur SMTP. La méthode \code{AppServices.SendInBackground} lance l'envoi et rend immédiatement la main ; à la fin, le résultat s'affiche dans la barre d'état. Comme l'appel reprend sur le fil de l'interface après \code{await}, la mise à jour de la barre d'état est sûre.
+
+La méthode est déclarée \code{async void}, forme normalement réservée aux gestionnaires d'événements. Elle est acceptable ici parce que \code{SendAsync} intercepte lui-même toutes les exceptions : aucune erreur ne peut s'échapper de la tâche et faire tomber l'application.
+
+\subsection{Gestion des erreurs}
+
+Le back-office installe un gestionnaire \code{DispatcherUnhandledException} qui journalise toute exception non prévue, affiche un message à l'utilisateur et marque l'exception comme traitée, de sorte que l'application continue de fonctionner. Les erreurs métier attendues (dates invalides, chambre prise entre-temps) sont transportées par \code{BookingException} et affichées dans la boîte de dialogue concernée, sans la fermer, pour que l'utilisateur corrige sa saisie. Côté web, \code{UseExceptionHandler("/erreur")} et \code{UseStatusCodePagesWithReExecute} dirigent les erreurs et les codes 404 vers une page unique qui journalise l'exception.
+
+\section{Volume de code}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Répartition du code source (lignes, fichiers générés exclus)}\label{tab:loc}
+\begin{tabular}{@{}l l r r@{}}
+\toprule
+\textbf{Projet} & \textbf{Type de fichier} & \textbf{Fichiers} & \textbf{Lignes} \\
+\midrule
+DarAtlas.Core & C\# & 12 & 1\,692 \\
+\midrule
+\multirow{4}{*}{DarAtlas.Web} & C\# & 7 & 681 \\
+ & Razor (\code{.cshtml}) & 15 & 662 \\
+ & CSS & 1 & 238 \\
+ & JavaScript & 1 & 22 \\
+\midrule
+\multirow{2}{*}{DarAtlas.Admin} & C\# & 28 & 3\,079 \\
+ & XAML & 24 & 1\,771 \\
+\midrule
+\textbf{Total} & & \textbf{88} & \textbf{8\,145} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Le back-office représente près de 60\,\% du code : c'est logique, puisqu'il porte la majorité des fonctions demandées et que chaque écran WPF se compose d'un fichier XAML et de son code associé.
+
+% =====================================================================
+\chapter{Validation}
+
+\section{Démarche}
+
+Le dépôt ne contient pas de projet de tests automatisés ; la validation a reposé sur des essais manuels guidés par un plan de recette, rendus possibles par les données de démonstration. Comme le générateur aléatoire est initialisé avec une graine fixe, chaque essai part d'un état connu et reproductible : il suffit de supprimer le fichier \code{daratlas.db} pour revenir au point de départ.
+
+La recette suit trois axes :
+\begin{enumerate}
+  \item \textbf{les règles de gestion} (chapitre~1), testées par des cas limites : séjour d'une nuit, arrivée le jour d'un départ, séjour à cheval sur deux saisons, capacité exacte puis dépassée ;
+  \item \textbf{les parcours utilisateur} complets, du point de vue du client puis du personnel ;
+  \item \textbf{la cohérence entre les deux applications} : une réservation faite sur le site doit apparaître immédiatement dans le planning, et une chambre fermée dans le back-office doit disparaître des résultats du site.
+\end{enumerate}
+
+\section{Plan de recette}
+
+Le tableau~\ref{tab:recette} rassemble les cas de test. La colonne \enquote{Résultat attendu} décrit le comportement prévu par le code ; la colonne \enquote{Obtenu} est à cocher lors de la recette.
+
+{\small
+\begin{longtable}{@{}p{0.6cm} p{4.6cm} p{8.2cm} c@{}}
+\caption{Plan de recette}\label{tab:recette}\\
+\toprule
+\textbf{N°} & \textbf{Scénario} & \textbf{Résultat attendu} & \textbf{Obtenu} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{N°} & \textbf{Scénario} & \textbf{Résultat attendu} & \textbf{Obtenu} \\
+\midrule
+\endhead
+\multicolumn{4}{@{}l}{\sffamily\bfseries\color{accent} Front-office} \\
+T1 & Recherche avec un départ antérieur à l'arrivée & Message \enquote{Le départ doit être au moins un jour après l'arrivée}, aucun prix affiché & $\square$ \\
+T2 & Recherche de 31 nuits & Message invitant à écrire directement à l'hôtel & $\square$ \\
+T3 & Recherche 3 adultes + 1 enfant & Seule la Suite Terrasse (capacité 4) est proposée comme disponible ; les autres types sont marqués trop petits & $\square$ \\
+T4 & Séjour du 18 au 22 décembre en Suite Atlas & Détail : 1\,650, 1\,650, 2\,140, 2\,140 ; total 7\,580\MAD & $\square$ \\
+T5 & Inscription avec un email déjà utilisé par un compte web & Erreur \enquote{Un compte existe déjà avec cet email} & $\square$ \\
+T6 & Inscription avec l'email d'un client créé au comptoir & Le compte est créé sur la fiche existante ; l'historique du client apparaît dans \enquote{Mes séjours} & $\square$ \\
+T7 & Accès à \code{/reservations} sans être connecté & Redirection vers \code{/compte/connexion?\allowbreak ReturnUrl=\dots} & $\square$ \\
+T8 & Réservation en ligne valide & Statut Confirmée, source Web, email \code{.eml} avec PDF joint dans \code{outbox}, ligne dans \code{EmailLogs} & $\square$ \\
+T9 & Rafraîchir la page après la réservation & Aucune seconde réservation (redirection après POST) & $\square$ \\
+T10 & Modifier l'identifiant dans \code{/reservations/\{id\}/\allowbreak bon.pdf} pour celui d'un autre client & Réponse 404 & $\square$ \\
+T11 & Annuler en ligne une réservation qui commence aujourd'hui & Refus et invitation à appeler l'hôtel & $\square$ \\
+T12 & Annuler en ligne une réservation future & Statut Annulée, email d'annulation, chambre de nouveau proposée sur ces dates & $\square$ \\
+\multicolumn{4}{@{}l}{\sffamily\bfseries\color{accent} Back-office} \\
+T13 & Connexion avec un compte désactivé & Message \enquote{Ce compte a été désactivé} & $\square$ \\
+T14 & Connexion en rôle Réception & Menu \emph{Équipe} absent ; bouton de suppression des paiements inactif & $\square$ \\
+T15 & L'administrateur tente de désactiver son propre compte & Refus avec message & $\square$ \\
+T16 & Créer une réservation sur une chambre déjà occupée & La chambre n'apparaît pas dans la liste des chambres libres & $\square$ \\
+T17 & Arrivée le jour du départ d'un autre client dans la même chambre & Chambre proposée (intervalles semi-ouverts) & $\square$ \\
+T18 & Fermer une chambre trois nuits puis chercher ces dates sur le site & Le nombre de chambres libres du type diminue d'une unité & $\square$ \\
+T19 & Départ d'un client avec un solde positif & Proposition d'encaisser ; si refus, seconde confirmation ; chambre passée \emph{À nettoyer} & $\square$ \\
+T20 & Arrivée sur une réservation annulée & Refus : la réservation n'est pas ouverte & $\square$ \\
+T21 & Supprimer un client qui a des réservations & Refus : l'historique doit être conservé & $\square$ \\
+T22 & Supprimer un type de chambre utilisé par des chambres & Refus avec le nombre de chambres concernées & $\square$ \\
+T23 & Export Excel des réservations & Classeur de 16 colonnes, en-tête en gras figé, dates et montants formatés & $\square$ \\
+T24 & Import CSV de clients avec une ligne sans email & Ligne ignorée et signalée par son numéro ; les autres sont ajoutées ou mises à jour & $\square$ \\
+T25 & Section \code{Smtp} renseignée avec un mot de passe faux & Statut \enquote{Échec} dans \emph{Emails envoyés}, message d'erreur, application toujours utilisable & $\square$ \\
+T26 & Ouvrir l'écran des alertes au premier lancement & Présence d'arrivées non enregistrées et de la chambre hors service ; badge du menu non nul & $\square$ \\
+\bottomrule
+\end{longtable}
+}
+
+\section{Vérification du calcul des prix}
+
+Le cas T4 a été recalculé indépendamment de l'application, à partir des règles du chapitre~1 et des tarifs du tableau~\ref{tab:saisons}. Les nuits du 18 et du 19 décembre ne sont couvertes par aucune période et prennent le prix de base de la Suite Atlas, 1\,650\MAD. Les nuits du 20 et du 21 décembre sont couvertes par la période \enquote{Fêtes de fin d'année 2026} (du 20 décembre au 4 janvier inclus) au tarif de 2\,140\MAD. La nuit du 22, jour du départ, n'est pas facturée. Le total attendu est donc $2 \times 1\,650 + 2 \times 2\,140 = 7\,580$\MAD, valeur qui doit apparaître à l'identique sur la page de récapitulatif, dans la fiche du back-office et sur le bon PDF, puisque les trois s'appuient sur \code{Pricing.Breakdown}.
+
+% =====================================================================
+\chapter{Bilan, limites et perspectives}\label{chap:bilan}
+
+\section{Bilan}
+
+Toutes les exigences du cahier des charges sont couvertes, des écrans du back-office aux routes du site. Au-delà de la liste, plusieurs choix donnent à l'application un fonctionnement proche d'un outil réel : la règle de disponibilité unique pour les deux canaux, le prix calculé nuit par nuit avec des périodes qui peuvent se chevaucher, le bon PDF lisible par QR code sans réseau, les alertes recalculées en permanence, et des données de démonstration qui rendent chaque écran significatif dès le premier lancement.
+
+Sur le plan de l'architecture, la bibliothèque commune a tenu sa promesse : le site et le back-office n'ont aucune règle métier propre, et chaque correction faite dans \emph{Core} profite aux deux.
+
+\section{Limites constatées}
+
+Une relecture critique du code fait apparaître les limites suivantes. Aucune n'empêche l'utilisation de l'application dans le cadre du mini-projet, mais elles seraient à traiter avant une mise en service.
+
+\begin{note}[Accès concurrents.]
+\code{BookOnline} exécute la recherche de chambre libre et l'insertion de la réservation dans une \emph{seule} transaction SQLite. Si deux clients valident au même instant le dernier exemplaire d'un type, le premier l'emporte et le second reçoit un message explicite (\enquote{Cette réservation est en cours ailleurs, veuillez réessayer}) au lieu d'obtenir la même chambre. Le back-office applique en plus une seconde vérification juste avant l'enregistrement.
+\end{note}
+
+\begin{itemize}
+  \item \textbf{Pagination en mémoire.} Les listes (back-office et \enquote{Mes séjours}) chargent toutes les lignes filtrées puis les découpent en pages en mémoire ; le tri du back-office passe par la réflexion (\code{Paging.SortBy}). C'est suffisant pour quelques milliers de réservations, mais une pagination en SQL (\code{Skip}/\code{Take} sur l'\code{IQueryable}) serait nécessaire au-delà.
+  \item \textbf{Évolution du schéma.} La base est créée par \code{EnsureCreated}, qui ne sait pas faire évoluer un schéma existant. Toute modification d'entité impose de supprimer la base. Les migrations EF Core seraient la solution standard.
+  \item \textbf{Politique d'annulation.} Le bon PDF annonce une annulation gratuite jusqu'à 48 heures avant l'arrivée, mais le site autorise l'annulation jusqu'à la veille sans distinction de frais. Le remboursement d'un acompte, promis par l'email d'annulation, n'est pas enregistré dans l'application.
+  \item \textbf{Taxe de séjour.} Elle est mentionnée sur le bon (30\MAD par personne et par nuit, réglée sur place) mais n'est ni calculée ni encaissable comme telle.
+  \item \textbf{Statut modifiable librement.} La fiche de réservation permet de choisir n'importe quel statut, ce qui contourne les contrôles des boutons \emph{Arrivée}, \emph{Départ} et \emph{Annuler}.
+  \item \textbf{Limite des 30 nuits.} La validation commune applique aussi la limite de 30 nuits aux réservations du comptoir, alors que son message parle de séjour \enquote{en ligne} ; un long séjour négocié par téléphone ne peut pas être saisi.
+  \item \textbf{Comptes clients.} Il n'y a ni confirmation de l'adresse email, ni procédure de mot de passe oublié, ni blocage après plusieurs tentatives de connexion échouées. Le mot de passe minimal de six caractères est court au regard des recommandations actuelles.
+  \item \textbf{Envoi dans la requête web.} Sur le site, la confirmation est envoyée avec \code{await} pendant la requête : avec un serveur SMTP lent, le client attend la réponse. Une file d'envoi en arrière-plan (\code{BackgroundService}) découplerait les deux.
+  \item \textbf{QR code sans lecteur.} Le QR code est généré, mais le back-office ne sait pas encore interpréter la chaîne scannée : une douchette qui \enquote{tape} \code{DARATLAS|DA2612-\dots} dans la zone de recherche ne trouve pas la réservation, car la recherche attend la référence seule.
+  \item \textbf{Code-behind.} L'absence de patron MVVM dans le back-office rend la logique des écrans difficile à tester sans interface.
+  \item \textbf{Montants en nombres flottants.} La conversion des \code{decimal} en \code{double} pour SQLite peut produire des écarts d'arrondi sur des sommes importantes ; un stockage en centimes entiers serait plus sûr.
+\end{itemize}
+
+\section{Perspectives}
+
+\begin{enumerate}
+  \item \textbf{Paiement en ligne} de l'acompte, par exemple via la passerelle d'un centre monétique marocain, avec mise à jour automatique du solde.
+  \item \textbf{Lecture du QR code à la réception} : reconnaître la chaîne \code{DARATLAS|\dots} dans la zone de recherche et ouvrir directement la réservation, voire enregistrer l'arrivée en un geste.
+  \item \textbf{Site multilingue} (français, anglais, arabe, espagnol) : près de la moitié des clients de démonstration viennent de l'étranger.
+  \item \textbf{Migrations EF Core et SQL Server} pour un déploiement réel avec plusieurs postes de réception.
+  \item \textbf{Tests automatisés} des services de \emph{Core} (projet \code{DarAtlas.Tests}) et intégration continue avec GitHub Actions.
+  \item \textbf{Rapports pour la direction} : revenu moyen par chambre disponible (RevPAR), durée moyenne de séjour, répartition par origine et par pays.
+  \item \textbf{Passage au patron MVVM} dans le back-office pour séparer l'état des écrans de leur présentation.
+  \item \textbf{Connexion aux plateformes de réservation} (gestionnaire de canaux) pour synchroniser la disponibilité avec les sites de réservation en ligne.
+\end{enumerate}
+
+% =====================================================================
+\chapter*{Conclusion générale}
+\addcontentsline{toc}{chapter}{Conclusion générale}
+\markboth{Conclusion générale}{}
+
+Ce mini-projet nous a conduits à construire une application complète autour d'un besoin concret : faire tourner au quotidien une maison d'hôtes de dix-sept chambres, du premier contact du client sur le site jusqu'à son départ et au dernier encaissement. Le résultat, Dar Atlas, associe un back-office WPF pour le personnel et un site ASP.NET Core MVC pour la clientèle, reliés par une bibliothèque commune et une base SQLite partagée.
+
+Sur le plan technique, le projet nous a fait pratiquer l'ensemble de la chaîne .NET : modélisation des données et requêtes LINQ avec Entity Framework Core, interface de bureau en XAML, application web MVC avec authentification par cookie, programmation asynchrone pour les emails, génération de documents PDF et de QR codes, échange de données avec Excel, journalisation structurée. Sur le plan de la conception, nous retenons surtout l'intérêt de placer les règles métier en un seul endroit : la règle de disponibilité et le calcul des prix, écrits une fois dans \emph{Core}, garantissent que le site, le back-office et le bon PDF disent toujours la même chose.
+
+Le chapitre précédent a montré que l'application, si elle répond au cahier des charges, n'est pas encore prête pour une exploitation réelle : la sécurité des comptes clients (limitation des tentatives de connexion, mot de passe oublié), l'évolution du schéma de base et la mise en production (HTTPS, migrations EF) sont les trois chantiers prioritaires. Ils constituent une suite naturelle à ce travail, tout comme le paiement en ligne et la lecture du QR code à la réception, qui donneraient tout son sens au bon de réservation.
+
+% =====================================================================
+\begin{thebibliography}{99}
+\addcontentsline{toc}{chapter}{Bibliographie et webographie}
+\small
+\bibitem{dotnet8} Microsoft. \emph{What's new in .NET 8}. Documentation .NET. \url{https://learn.microsoft.com/dotnet/core/whats-new/dotnet-8/overview}
+\bibitem{efcore} Microsoft. \emph{Entity Framework Core documentation}. \url{https://learn.microsoft.com/ef/core/}
+\bibitem{efsqlite} Microsoft. \emph{SQLite Database Provider : limitations}. \url{https://learn.microsoft.com/ef/core/providers/sqlite/limitations}
+\bibitem{aspnet} Microsoft. \emph{Overview of ASP.NET Core MVC}. \url{https://learn.microsoft.com/aspnet/core/mvc/overview}
+\bibitem{cookie} Microsoft. \emph{Use cookie authentication without ASP.NET Core Identity}. \url{https://learn.microsoft.com/aspnet/core/security/authentication/cookie}
+\bibitem{csrf} Microsoft. \emph{Prevent Cross-Site Request Forgery (XSRF/CSRF) attacks in ASP.NET Core}. \url{https://learn.microsoft.com/aspnet/core/security/anti-request-forgery}
+\bibitem{wpf} Microsoft. \emph{Desktop Guide (WPF .NET)}. \url{https://learn.microsoft.com/dotnet/desktop/wpf/}
+\bibitem{pbkdf2} Microsoft. \emph{Rfc2898DeriveBytes.Pbkdf2 Method}. Documentation de l'API .NET.
+\bibitem{owasp} OWASP Foundation. \emph{Password Storage Cheat Sheet}. \url{https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html}
+\bibitem{questpdf} QuestPDF. \emph{Documentation}. \url{https://www.questpdf.com/}
+\bibitem{qrcoder} QRCoder. \emph{Dépôt et documentation}. \url{https://github.com/codebude/QRCoder}
+\bibitem{closedxml} ClosedXML. \emph{Documentation}. \url{https://github.com/ClosedXML/ClosedXML}
+\bibitem{csvhelper} J. Close. \emph{CsvHelper}. \url{https://joshclose.github.io/CsvHelper/}
+\bibitem{mailkit} J. Stedfast. \emph{MailKit}. \url{https://github.com/jstedfast/MailKit}
+\bibitem{smtpclient} Microsoft. \emph{SmtpClient Class, remarques sur l'usage déconseillé}. Documentation de l'API .NET.
+\bibitem{serilog} Serilog. \emph{Documentation}. \url{https://serilog.net/}
+\bibitem{uml} M. Fowler. \emph{UML Distilled: A Brief Guide to the Standard Object Modeling Language}, 3\textsuperscript{e} édition. Addison-Wesley, 2003.
+\end{thebibliography}
+
+\end{document}

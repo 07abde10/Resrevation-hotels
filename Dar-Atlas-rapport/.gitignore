@@ -1,0 +1,11 @@
+# artefacts de compilation LaTeX (le PDF est versionné)
+*.aux
+*.lof
+*.log
+*.lol
+*.lot
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz

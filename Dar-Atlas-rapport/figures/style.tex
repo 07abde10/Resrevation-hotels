@@ -1,0 +1,43 @@
+% Couleurs et styles TikZ communs au rapport et aux figures autonomes
+\definecolor{paper}{HTML}{F5F0E6}
+\definecolor{paperdeep}{HTML}{ECE4D6}
+\definecolor{ink}{HTML}{201D18}
+\definecolor{inksoft}{HTML}{4A453D}
+\definecolor{muted}{HTML}{7A7166}
+\definecolor{rulec}{HTML}{D8CDBA}
+\definecolor{accent}{HTML}{9E3F24}
+\definecolor{accentsoft}{HTML}{F0D9CD}
+\definecolor{olive}{HTML}{56603A}
+\definecolor{olivesoft}{HTML}{DFE2CC}
+\definecolor{ochre}{HTML}{A87517}
+\definecolor{ochresoft}{HTML}{F2E3BF}
+\definecolor{teal}{HTML}{2F5D62}
+\definecolor{tealsoft}{HTML}{D5E3E1}
+
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,shapes.multipart,fit,calc,backgrounds,decorations.pathreplacing}
+
+\tikzset{
+  >={Stealth[length=2.4mm]},
+  every node/.style={font=\sffamily\small, text=ink},
+  box/.style={draw=ink, line width=0.6pt, fill=white, rounded corners=2pt, align=center, inner sep=5pt},
+  softbox/.style={draw=rulec, line width=0.6pt, fill=paper, rounded corners=3pt, align=center, inner sep=6pt},
+  proj/.style={draw=accent, line width=0.9pt, fill=accentsoft, rounded corners=3pt, align=center, inner sep=6pt, minimum height=1cm},
+  core/.style={draw=olive, line width=0.9pt, fill=olivesoft, rounded corners=3pt, align=center, inner sep=6pt},
+  store/.style={cylinder, shape border rotate=90, aspect=0.22, draw=ink, line width=0.7pt, fill=ochresoft, align=center, minimum width=2.3cm, minimum height=1.4cm},
+  usecase/.style={ellipse, draw=ink, line width=0.6pt, fill=white, align=center, inner sep=2pt, minimum height=0.85cm, font=\sffamily\footnotesize},
+  flow/.style={->, line width=0.7pt, draw=ink},
+  dflow/.style={->, line width=0.7pt, draw=muted, dashed},
+  lbl/.style={font=\sffamily\scriptsize, text=muted, fill=white, inner sep=1.5pt},
+  state/.style={draw=ink, line width=0.7pt, fill=white, rounded corners=8pt, minimum width=2.6cm, minimum height=0.95cm, align=center},
+  cls/.style={rectangle split, rectangle split parts=2, draw=ink, line width=0.6pt, fill=white, align=left, inner sep=3pt, font=\sffamily\scriptsize, rectangle split part fill={paperdeep,white}},
+}
+
+% Bonhomme UML
+\newcommand{\actor}[3]{% #1 nom du noeud, #2 position, #3 libellé
+  \begin{scope}[shift={#2}]
+    \draw[line width=0.7pt, draw=ink] (0,0.55) circle (0.16);
+    \draw[line width=0.7pt, draw=ink] (0,0.39) -- (0,-0.05) (-0.25,0.25) -- (0.25,0.25) (0,-0.05) -- (-0.2,-0.38) (0,-0.05) -- (0.2,-0.38);
+    \node[font=\sffamily\footnotesize\bfseries, align=center] (#1) at (0,-0.62) {#3};
+    \coordinate (#1-c) at (0,0.15);
+  \end{scope}
+}

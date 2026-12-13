@@ -1,0 +1,37 @@
+\begin{tikzpicture}[font=\sffamily\scriptsize]
+  \newcommand{\cl}[4]{\node[cls, anchor=north, text width=#4] (#1) at #2 {\textbf{#1}\nodepart{second}#3};}
+  \cl{Client}{(0,0)}{Id : int\\FirstName, LastName : string\\Email : string \textit{(unique)}\\Phone, Country, IdNumber\\Notes : string\\PasswordHash : string?\\CreatedAt : DateTime\\[2pt]\textit{/FullName, /HasWebAccount}}{3.6cm}
+  \cl{Reservation}{(5.1,0)}{Id : int\\Reference : string \textit{(unique)}\\CheckIn, CheckOut : DateTime\\Adults, Children : int\\Status : ReservationStatus\\Source : ReservationSource\\TotalAmount : decimal\\SpecialRequests : string\\CreatedAt, CreatedBy\\[2pt]\textit{/Nights, /Paid, /Balance, /IsOpen}}{3.9cm}
+  \cl{Room}{(10.1,0)}{Id : int\\Number : string \textit{(unique)}\\Floor : int\\Status : RoomStatus\\Notes : string\\[2pt]\textit{/Label}}{3.3cm}
+  \cl{RoomType}{(14.6,0)}{Id : int\\Name, ShortDescription\\Description : string\\Capacity : int\\BedLayout : string\\AreaM2 : int\\BasePrice : decimal\\Amenities : string \textit{(« ; »)}\\[2pt]\textit{/AmenityList, /CoverFile}}{3.5cm}
+  \cl{Payment}{(5.1,-5.6)}{Id : int\\Amount : decimal\\Method : PaymentMethod\\PaidAt : DateTime\\Reference, ReceivedBy}{3.9cm}
+  \cl{RoomClosure}{(10.1,-5.6)}{Id : int\\StartDate, EndDate\\\textit{(dernière nuit incluse)}\\Reason : string}{3.3cm}
+  \cl{RoomImage}{(13.3,3.4)}{Id : int\\FileName : string\\IsCover : bool\\SortOrder : int}{2.6cm}
+  \cl{SeasonalRate}{(16.4,3.4)}{Id : int\\Label : string\\StartDate, EndDate\\PricePerNight : decimal}{2.9cm}
+  \cl{Employee}{(0.5,3.4)}{Id, FullName\\Username \textit{(unique)}\\Email, PasswordHash\\Role : EmployeeRole\\IsActive : bool\\CreatedAt, LastLoginAt}{3.3cm}
+  \cl{EmailLog}{(5.1,3.4)}{Id : int\\To, Subject : string\\Status, Context\\Error : string\\CreatedAt : DateTime}{3.0cm}
+
+  \newcommand{\mult}[3]{\node[font=\sffamily\scriptsize, text=accent, #3] at #1 {#2};}
+  % associations
+  \draw[line width=0.6pt] ($(Client.north east)+(0,-1.4)$) -- ($(Reservation.north west)+(0,-1.4)$)
+     node[pos=0.2, above, text=accent]{1} node[pos=0.8, above, text=accent]{0..*};
+  \draw[line width=0.6pt] ($(Reservation.north east)+(0,-1.4)$) -- ($(Room.north west)+(0,-1.4)$)
+     node[pos=0.2, above, text=accent]{0..*} node[pos=0.8, above, text=accent]{1};
+  \draw[line width=0.6pt] ($(Room.north east)+(0,-1.4)$) -- ($(RoomType.north west)+(0,-1.4)$)
+     node[pos=0.2, above, text=accent]{0..*} node[pos=0.8, above, text=accent]{1};
+  \draw[line width=0.6pt, {Diamond[length=3mm, width=2mm, fill=ink]}-] (Reservation.south) -- (Payment.north)
+     node[pos=0.8, right, text=accent]{0..*} node[pos=0.15, right, text=accent]{1};
+  \draw[line width=0.6pt, {Diamond[length=3mm, width=2mm, fill=ink]}-] (Room.south) -- (RoomClosure.north)
+     node[pos=0.8, right, text=accent]{0..*} node[pos=0.15, right, text=accent]{1};
+  \draw[line width=0.6pt, {Diamond[length=3mm, width=2mm, fill=ink]}-] ($(RoomType.north)+(-0.8,0)$) -- (RoomImage.south -| 13.8,0)
+     node[pos=0.75, left, text=accent]{0..*};
+  \draw[line width=0.6pt, {Diamond[length=3mm, width=2mm, fill=ink]}-] ($(RoomType.north)+(0.8,0)$) -- (SeasonalRate.south -| 15.4,0)
+     node[pos=0.75, right, text=accent]{0..*};
+
+  % légende
+  \node[softbox, anchor=north west, align=left, font=\sffamily\scriptsize, text width=5.4cm] at (13.0,-5.6) {\textbf{Lecture}\\
+  Losange plein : composition (cascade).\\
+  Trait simple : association avec \texttt{DeleteBehavior.Restrict}.\\
+  \textit{/Attribut} : propriété calculée, non stockée en base.\\
+  Employee et EmailLog n'ont pas de clé étrangère.};
+\end{tikzpicture}

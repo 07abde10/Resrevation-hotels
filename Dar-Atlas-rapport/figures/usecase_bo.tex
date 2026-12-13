@@ -1,0 +1,31 @@
+\begin{tikzpicture}
+  % système
+  \node[draw=ink, line width=0.8pt, fill=paper, rounded corners=4pt, minimum width=10.4cm, minimum height=12.0cm, anchor=north west] (sys) at (2.0,6.4) {};
+  \node[font=\sffamily\small\bfseries, anchor=north] at ($(sys.north)+(0,-0.12)$) {Back-office DarAtlas.Admin (WPF)};
+
+  \foreach \i/\t in {0/{S'authentifier},1/{Consulter le tableau\\de bord du jour},2/{Créer, modifier, annuler\\une réservation},3/{Enregistrer arrivée\\et départ},4/{Encaisser un paiement},5/{Gérer les clients},6/{Consulter le planning\\et les fermetures},7/{Consulter les alertes}}
+    \node[usecase, minimum width=4.2cm] (u\i) at (4.6,5.2-1.42*\i) {\t};
+  \foreach \i/\t in {0/{Générer le bon PDF\\et le QR code},1/{Envoyer un email\\au client},2/{Gérer chambres\\et états},3/{Gérer types, photos\\et tarifs saisonniers},4/{Importer / exporter\\Excel et CSV}}
+    \node[usecase, minimum width=4.0cm] (v\i) at (9.8,5.2-1.42*\i) {\t};
+  \node[usecase, minimum width=4.0cm, fill=ochresoft] (v5) at (9.8,-2.95) {Supprimer un paiement};
+  \node[usecase, minimum width=4.0cm, fill=accentsoft] (v6) at (9.8,-4.6) {Gérer l'équipe\\(employés, rôles)};
+
+  % acteurs
+  \actor{rec}{(0.5,0.9)}{Réception}
+  \actor{rec2}{(13.6,3.0)}{Réception}
+  \actor{dir}{(13.6,-0.9)}{Direction}
+  \actor{adm}{(13.6,-4.4)}{Admin}
+
+  \foreach \i in {0,...,7} \draw[line width=0.5pt, draw=inksoft] ($(rec-c)+(0.3,0)$) -- (u\i.west);
+  \foreach \i in {0,...,4} \draw[line width=0.5pt, draw=inksoft] ($(rec2-c)+(-0.3,0)$) -- (v\i.east);
+  \draw[line width=0.6pt, draw=ochre] ($(dir-c)+(-0.3,0)$) -- (v5.east);
+  \draw[line width=0.6pt, draw=accent] ($(adm-c)+(-0.3,0)$) -- (v6.east);
+
+  % héritage
+  \draw[-{Triangle[open,length=3mm,width=3mm]}, line width=0.7pt] ($(dir-c)+(0,0.62)$) -- ($(rec2.south)+(0,-0.05)$);
+  \draw[-{Triangle[open,length=3mm,width=3mm]}, line width=0.7pt] ($(adm-c)+(0,0.62)$) -- ($(dir.south)+(0,-0.05)$);
+
+  % extend
+  \draw[dflow] (v1.west) -- node[lbl, sloped, above] {\guillemotleft extend\guillemotright} (u2.east);
+  \draw[dflow] (u4.east) to[bend right=50] node[lbl, right] {\guillemotleft extend\guillemotright} (u3.east);
+\end{tikzpicture}

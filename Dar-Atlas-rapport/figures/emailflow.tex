@@ -1,0 +1,22 @@
+\begin{tikzpicture}[node distance=0.55cm and 1.2cm]
+  \fill[ink] (0,0) circle (0.14) coordinate (s);
+  \node[box, below=0.5cm of s, minimum width=4.6cm] (build) {Construire le message MIME\\\scriptsize (MimeKit : HTML + texte + pièces jointes)};
+  \node[diamond, draw=ink, line width=0.6pt, fill=ochresoft, aspect=2.4, inner sep=1pt, below=0.6cm of build, font=\sffamily\scriptsize, align=center] (dec) {Section Smtp\\renseignée ?};
+  \node[box, below left=0.8cm and 0.2cm of dec, minimum width=4.3cm] (smtp) {Connexion SMTP (TLS auto),\\authentification, envoi\\\scriptsize statut « Envoyé »};
+  \node[box, below right=0.8cm and 0.2cm of dec, minimum width=4.3cm] (eml) {Écriture d'un fichier .eml\\dans \texttt{outbox\textbackslash}\\\scriptsize statut « Boîte locale »};
+  \node[box, fill=accentsoft, draw=accent, right=1.0cm of build, minimum width=3.6cm] (err) {Exception attrapée\\\scriptsize statut « Échec » + message\\\scriptsize journal Serilog niveau Error};
+  \node[box, below=2.9cm of dec, minimum width=10.4cm] (log) {Ajout d'une ligne \texttt{EmailLog}\\\scriptsize (destinataire, objet, statut, contexte, erreur)};
+  \node[box, below=0.55cm of log, minimum width=4.6cm] (ret) {Retourne \texttt{true} si aucune erreur};
+  \draw[line width=0.7pt] ($(ret.south)+(0,-0.55)$) circle (0.2); \fill[ink] ($(ret.south)+(0,-0.55)$) circle (0.12);
+
+  \draw[flow] (s) -- (build);
+  \draw[flow] (build) -- (dec);
+  \draw[flow] (dec.west) -| node[lbl, pos=0.25, above] {oui} (smtp.north);
+  \draw[flow] (dec.east) -| node[lbl, pos=0.25, above] {non} (eml.north);
+  \draw[flow] (smtp.south) -- (smtp.south |- log.north);
+  \draw[flow] (eml.south) -- (eml.south |- log.north);
+  \draw[dflow, draw=accent] ($(smtp.north west)+(0.3,0)$) |- node[lbl, pos=0.75, above, text=accent]{exception (réseau, authentification, adresse...)} ($(err.north)+(0,0.5)$) -- (err.north);
+  \draw[dflow, draw=accent] (err.south) -- node[lbl, right, text=accent, align=left]{échec\\enregistré} (err.south |- log.north);
+  \draw[flow] (log) -- (ret);
+  \draw[flow] (ret.south) -- ++(0,-0.35);
+\end{tikzpicture}

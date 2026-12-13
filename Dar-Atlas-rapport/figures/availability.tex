@@ -1,0 +1,43 @@
+\begin{tikzpicture}[x=1.05cm, y=1cm]
+  % axe des nuits
+  \foreach \d [count=\k from 0] in {10,11,12,13,14,15,16,17,18,19,20,21}{
+    \draw[rulec, line width=0.4pt] (\k,0.4) -- (\k,-5.2);
+    \node[text=muted] at (\k+0.5,0.7) {\d};
+  }
+  \draw[rulec, line width=0.4pt] (12,0.4) -- (12,-5.2);
+  \node[anchor=east, text=muted] at (-0.1,0.7) {nuit du};
+
+  % demande
+  \fill[accentsoft] (4,0.15) rectangle (8,-5.2);
+  \draw[accent, line width=1pt, dashed] (4,0.3) -- (4,-5.2) (8,0.3) -- (8,-5.2);
+  \node[text=accent, font=\sffamily\scriptsize\bfseries, anchor=south] at (6,0.95) {séjour demandé : arrivée 14, départ 18};
+
+  \newcommand{\stay}[6]{% y, start, end, fill, draw, label
+    \draw[fill=#4, draw=#5, line width=0.7pt, rounded corners=2pt] (#2,#1-0.3) rectangle (#3,#1+0.3);
+    \node[anchor=west, font=\sffamily\scriptsize] at (#2+0.1,#1) {#6};}
+
+  \node[anchor=east, font=\sffamily\scriptsize\bfseries] at (-0.1,-0.5) {Réservation A};
+  \stay{-0.5}{0}{4}{tealsoft}{teal}{10 → 14 : finit à l'arrivée}
+  \node[text=olive, anchor=west, font=\sffamily\scriptsize\bfseries] at (12.4,-0.5) {libre};
+
+  \node[anchor=east, font=\sffamily\scriptsize\bfseries] at (-0.1,-1.4) {Réservation B};
+  \stay{-1.4}{8}{11}{tealsoft}{teal}{18 → 21 : débute au départ}
+  \node[text=olive, anchor=west, font=\sffamily\scriptsize\bfseries] at (12.4,-1.4) {libre};
+
+  \node[anchor=east, font=\sffamily\scriptsize\bfseries] at (-0.1,-2.3) {Réservation C};
+  \stay{-2.3}{2}{6}{tealsoft}{teal}{12 → 16 : chevauche}
+  \node[text=accent, anchor=west, font=\sffamily\scriptsize\bfseries] at (12.4,-2.3) {bloquée};
+
+  \node[anchor=east, font=\sffamily\scriptsize\bfseries] at (-0.1,-3.2) {C, mais annulée};
+  \stay{-3.2}{2}{6}{white}{muted}{\textcolor{muted}{statut Annulée ou Partie : ignorée}}
+  \node[text=olive, anchor=west, font=\sffamily\scriptsize\bfseries] at (12.4,-3.2) {libre};
+
+  \node[anchor=east, font=\sffamily\scriptsize\bfseries] at (-0.1,-4.1) {Fermeture};
+  \draw[fill=paperdeep, draw=inksoft, line width=0.7pt] (7,-4.4) rectangle (10,-3.8);
+  \node[anchor=west, font=\sffamily\scriptsize] at (7.1,-4.1) {17 → 19 inclus (travaux)};
+  \node[text=accent, anchor=west, font=\sffamily\scriptsize\bfseries] at (12.4,-4.1) {bloquée};
+
+  \node[anchor=east, font=\sffamily\scriptsize\bfseries] at (-0.1,-5.0) {Chambre hors service};
+  \node[anchor=west, text=inksoft, font=\sffamily\scriptsize] at (0.1,-5.0) {exclue d'office, quelles que soient les dates};
+  \node[text=accent, anchor=west, font=\sffamily\scriptsize\bfseries] at (12.4,-5.0) {bloquée};
+\end{tikzpicture}

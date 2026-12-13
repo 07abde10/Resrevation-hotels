@@ -1,0 +1,27 @@
+\begin{tikzpicture}[node distance=1.6cm and 2.4cm]
+  \fill[ink] (-1.4,0) circle (0.16) coordinate (init);
+  \node[state, fill=ochresoft, draw=ochre] (pend) at (2.6,1.6) {En attente\\\scriptsize\texttt{Pending}};
+  \node[state, fill=tealsoft, draw=teal] (conf) at (2.6,-1.6) {Confirmée\\\scriptsize\texttt{Confirmed}};
+  \node[state, fill=olivesoft, draw=olive] (in) at (7.6,-1.6) {En séjour\\\scriptsize\texttt{CheckedIn}};
+  \node[state, fill=paperdeep, draw=muted] (out) at (12.4,-1.6) {Partie\\\scriptsize\texttt{CheckedOut}};
+  \node[state, fill=accentsoft, draw=accent] (canc) at (7.6,1.6) {Annulée\\\scriptsize\texttt{Cancelled}};
+  \draw[line width=0.7pt] (14.6,-1.6) circle (0.2); \fill[ink] (14.6,-1.6) circle (0.12);
+  \draw[line width=0.7pt] (10.1,1.6) circle (0.2); \fill[ink] (10.1,1.6) circle (0.12);
+
+  \draw[flow] (init) |- node[lbl, pos=0.75, above] {comptoir (au choix)} (pend.west);
+  \draw[flow] (init) |- node[lbl, pos=0.75, below, align=center] {site web ou comptoir\\(par défaut)} (conf.west);
+  \draw[flow] (pend.south) -- node[lbl, right] {confirmation} (conf.north);
+  \draw[flow] (conf.east) -- node[lbl, below=2pt, align=center] {Arrivée\\\scriptsize si \textit{IsOpen}} (in.west);
+  \draw[flow] (pend.south east) -- node[lbl, sloped, above, pos=0.22] {Arrivée} (in.north west);
+  \draw[flow] (in.east) -- node[lbl, fill=none, below=1pt, align=center] {Départ\\\scriptsize chambre « À nettoyer »} (out.west);
+  \draw[flow] (pend.east) -- node[lbl, above, align=center] {Annuler} (canc.west);
+  \draw[flow] (conf.north east) -- node[lbl, fill=none, sloped, above, pos=0.68] {Annuler} (canc.south west);
+  \draw[flow] (out.east) -- (14.4,-1.6);
+  \draw[flow] (canc.east) -- (9.9,1.6);
+
+  \node[softbox, anchor=north west, align=left, font=\sffamily\scriptsize, text width=15.2cm] at (-1.4,-3.3) {%
+  \textbf{Règles appliquées par le code.} \texttt{IsOpen} vaut vrai pour \textit{En attente} et \textit{Confirmée} : seules ces réservations
+  peuvent recevoir une arrivée ou être annulées (\texttt{ReservationActions}). Le départ n'est possible que depuis \textit{En séjour} ;
+  s'il reste un solde, l'application propose d'encaisser. Une réservation \textit{Annulée} ou \textit{Partie} ne bloque plus la chambre
+  dans le calcul de disponibilité. La fiche de réservation du back-office permet aussi de forcer un statut à la main.};
+\end{tikzpicture}

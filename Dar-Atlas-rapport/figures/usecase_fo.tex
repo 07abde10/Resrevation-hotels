@@ -1,0 +1,19 @@
+\begin{tikzpicture}
+  \node[draw=ink, line width=0.8pt, fill=paper, rounded corners=4pt, minimum width=10.4cm, minimum height=7.9cm, anchor=north west] (sys) at (2.0,5.4) {};
+  \node[font=\sffamily\small\bfseries, anchor=north] at ($(sys.north)+(0,-0.12)$) {Front-office DarAtlas.Web (ASP.NET Core MVC)};
+
+  \foreach \i/\t in {0/{Parcourir les chambres},1/{Rechercher par dates\\et voyageurs},2/{Voir le détail et le prix\\nuit par nuit},3/{Créer un compte\\(email de bienvenue)}}
+    \node[usecase, minimum width=4.2cm] (u\i) at (4.6,4.0-1.6*\i) {\t};
+  \foreach \i/\t in {0/{Se connecter},1/{Réserver en ligne\\(email + bon PDF)},2/{Consulter « Mes séjours »\\(recherche, filtre, tri, pages)},3/{Télécharger le bon PDF\\et voir le QR code},4/{Annuler une réservation\\(email d'annulation)}}
+    \node[usecase, minimum width=4.3cm] (v\i) at (9.8,4.15-1.42*\i) {\t};
+
+  \actor{vis}{(0.5,1.6)}{Visiteur}
+  \actor{cli}{(13.9,1.3)}{Client\\inscrit}
+
+  \foreach \i in {0,...,3} \draw[line width=0.5pt, draw=inksoft] ($(vis-c)+(0.3,0)$) -- (u\i.west);
+  \foreach \i in {0,...,4} \draw[line width=0.5pt, draw=inksoft] ($(cli-c)+(-0.3,0)$) -- (v\i.east);
+  \draw[-{Triangle[open,length=3mm,width=3mm]}, line width=0.7pt, rounded corners=4pt] (cli.south) -- (13.9,-3.1) -- (0.5,-3.1) -- ($(vis.south)+(0,-0.05)$);
+  \node[lbl, fill=white] at (7.2,-3.1) {généralisation : le client inscrit peut tout ce que fait le visiteur};
+
+  \draw[dflow] (v1.north) -- node[lbl, right] {\guillemotleft include\guillemotright} (v0.south);
+\end{tikzpicture}
