@@ -1,6 +1,7 @@
 using System.Security.Cryptography;
 using DarAtlas.Core.Data;
 using DarAtlas.Core.Entities;
+using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Serilog;
 
@@ -116,6 +117,11 @@ public static class BookingService
     }
 
     /// <summary>Front-office booking: picks the first free room of the requested type.</summary>
+    /// <remarks>
+    /// Availability check and insert run inside one transaction: two guests clicking at the
+    /// same instant can no longer be sold the same room (SQLite takes the write lock, the
+    /// loser gets SQLITE_BUSY instead of silently double-booking).
+    /// </remarks>
     public static Reservation BookOnline(AppDbContext db, int clientId, int roomTypeId, DateTime checkIn, DateTime checkOut,
         int adults, int children, string? requests)
     {
@@ -123,6 +129,8 @@ public static class BookingService
                    ?? throw new BookingException("Ce type de chambre n'existe plus.");
 
         ValidateStay(checkIn, checkOut, adults, children, type.Capacity);
+
+        using var transaction = db.Database.BeginTransaction();
 
         var room = Availability.FreeRooms(db, checkIn, checkOut, roomTypeId)
                        .OrderBy(r => r.Floor).ThenBy(r => r.Number)
@@ -146,7 +154,18 @@ public static class BookingService
             CreatedBy = "Site web"
         };
         db.Reservations.Add(reservation);
-        db.SaveChanges();
+
+        try
+        {
+            db.SaveChanges();
+            transaction.Commit();
+        }
+        catch (SqliteException ex) when (ex.SqliteErrorCode is 5 or 6 or 19)
+        {
+            // SQLITE_BUSY / SQLITE_LOCKED / contrainte violée : quelqu'un d'autre a pris
+            // la main entre notre vérification et notre écriture.
+            throw new BookingException("Cette réservation est en cours ailleurs, veuillez réessayer dans un instant.");
+        }
 
         Log.Information("Réservation web {Reference} créée pour le client {ClientId}, chambre {Room}, {CheckIn:d} → {CheckOut:d}",
             reservation.Reference, clientId, room.Number, reservation.CheckIn, reservation.CheckOut);

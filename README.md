@@ -52,8 +52,32 @@ Dans `%LOCALAPPDATA%\DarAtlas\` :
 ## Envoyer de vrais emails
 
 Par défaut, les emails sont écrits dans `outbox\` (ils s'ouvrent avec Outlook ou Thunderbird).
-Pour les envoyer vraiment, remplir la section `Smtp` de **`src/DarAtlas.Web/appsettings.json`** et de
-**`src/DarAtlas.Admin/appsettings.json`**. Exemple avec Gmail (mot de passe d'application obligatoire) :
+
+Pour les envoyer vraiment, il faut renseigner la section `Smtp`. **Ne mettez jamais le mot de passe
+dans `appsettings.json`** : ce fichier est suivi par git. Deux façons sûres :
+
+**Site web** — *user secrets* (valable en développement) :
+
+```
+cd src/DarAtlas.Web
+dotnet user-secrets set "Smtp:Host" "smtp.gmail.com"
+dotnet user-secrets set "Smtp:Port" "587"
+dotnet user-secrets set "Smtp:User" "votre.adresse@gmail.com"
+dotnet user-secrets set "Smtp:Password" "mot-de-passe-d-application"
+```
+
+**Back-office** — variables d'environnement (lues en priorité sur `appsettings.json`) :
+
+```
+setx Smtp__Host "smtp.gmail.com"
+setx Smtp__Port "587"
+setx Smtp__User "votre.adresse@gmail.com"
+setx Smtp__Password "mot-de-passe-d-application"
+```
+
+Sinon, remplir la section `Smtp` de `src/DarAtlas.Web/appsettings.json` et de
+`src/DarAtlas.Admin/appsettings.json` (à ne faire que pour une démo locale, jamais avant un commit).
+Exemple avec Gmail (mot de passe d'application obligatoire) :
 
 ```json
 "Smtp": {

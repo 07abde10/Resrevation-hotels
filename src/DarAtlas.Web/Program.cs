@@ -25,7 +25,8 @@ try
     builder.Host.UseSerilog();
 
     builder.Services.AddControllersWithViews();
-    builder.Services.AddDbContext<AppDbContext>(o => o.UseSqlite(AppPaths.ConnectionString));
+    builder.Services.AddDbContext<AppDbContext>(o => o.UseSqlite(AppPaths.ConnectionString,
+        s => s.UseQuerySplittingBehavior(QuerySplittingBehavior.SplitQuery)));
 
     var smtp = builder.Configuration.GetSection("Smtp").Get<EmailSettings>() ?? new EmailSettings();
     builder.Services.AddSingleton(smtp);

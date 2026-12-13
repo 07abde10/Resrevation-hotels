@@ -10,7 +10,8 @@ public class AppDbContext : DbContext
     public static AppDbContext CreateDefault()
     {
         var options = new DbContextOptionsBuilder<AppDbContext>()
-            .UseSqlite(AppPaths.ConnectionString)
+            .UseSqlite(AppPaths.ConnectionString,
+                s => s.UseQuerySplittingBehavior(QuerySplittingBehavior.SplitQuery))
             .Options;
         return new AppDbContext(options);
     }

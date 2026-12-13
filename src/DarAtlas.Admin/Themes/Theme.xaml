@@ -363,7 +363,6 @@
         <Setter Property="Background" Value="{StaticResource PaperBrush}"/>
         <Setter Property="FontFamily" Value="{StaticResource SansFont}"/>
         <Setter Property="FontSize" Value="13"/>
-        <Setter Property="WindowStartupLocation" Value="CenterOwner"/>
         <Setter Property="ResizeMode" Value="NoResize"/>
         <Setter Property="SizeToContent" Value="Height"/>
         <Setter Property="ShowInTaskbar" Value="False"/>

@@ -15,12 +15,15 @@ public static class AppServices
     public static EmailSettings EmailSettings = new EmailSettings();
     public static EmailService Mailer = new EmailService(new EmailSettings());
 
-    /// <summary>Lit appsettings.json (section "Smtp").</summary>
+    /// <summary>Lit appsettings.json (section "Smtp"), puis les variables d'environnement
+    /// (Smtp__Password, Smtp__Host…) pour qu'un vrai mot de passe ne soit jamais écrit
+    /// dans un fichier suivé par git.</summary>
     public static void Load()
     {
         IConfiguration config = new ConfigurationBuilder()
             .SetBasePath(AppContext.BaseDirectory)
             .AddJsonFile("appsettings.json", optional: true)
+            .AddEnvironmentVariables()
             .Build();
 
         EmailSettings = new EmailSettings();
@@ -95,9 +98,18 @@ public static class Ui
 {
     private const string Title = "Dar Atlas";
 
+    /// <summary>
+    /// Ouvre une boîte de dialogue modal, centrée sur la fenêtre principale.
+    /// WindowStartupLocation ne peut pas être défini dans un Setter de style :
+    /// ce n'est pas un DependencyProperty (d'où l'exception XamlParseException).
+    /// </summary>
     public static bool? Show(Window dialog)
     {
-        dialog.Owner = Application.Current.MainWindow;
+        var main = Application.Current?.MainWindow;
+        if (main is not null && main.IsLoaded && !ReferenceEquals(main, dialog))
+            dialog.Owner = main;
+
+        dialog.WindowStartupLocation = WindowStartupLocation.CenterOwner;
         return dialog.ShowDialog();
     }
 

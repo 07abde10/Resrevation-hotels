@@ -5,6 +5,8 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>DarAtlas.Web</RootNamespace>
+    <!-- `dotnet user-secrets` : permet de garder le mot de passe SMTP hors de git. -->
+    <UserSecretsId>DarAtlas.Web-7f3a1c9e-5b2d-4e8a-9c1f-2d6b8a0e4f31</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>

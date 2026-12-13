@@ -3,6 +3,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using DarAtlas.Admin.Dialogs;
 using DarAtlas.Admin.Infrastructure;
+using DarAtlas.Core;
 using DarAtlas.Core.Data;
 using DarAtlas.Core.Entities;
 using Microsoft.EntityFrameworkCore;

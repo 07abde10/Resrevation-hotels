@@ -1,5 +1,6 @@
 using DarAtlas.Core.Entities;
 using DarAtlas.Core.Services;
+using Microsoft.EntityFrameworkCore;
 using Serilog;
 
 namespace DarAtlas.Core.Data;
@@ -14,6 +15,11 @@ public static class DbInitializer
     {
         AppPaths.Ensure();
         db.Database.EnsureCreated();
+
+        // Le site web et le back-office ouvrent le même fichier : le mode WAL permet
+        // à l'un d'écrire pendant que l'autre lit, au lieu de « database is locked ».
+        db.Database.ExecuteSqlRaw("PRAGMA journal_mode=WAL;");
+
         if (db.Employees.Any()) return;
 
         Log.Information("Base vide : création des données de démonstration dans {Path}", AppPaths.DatabaseFile);
